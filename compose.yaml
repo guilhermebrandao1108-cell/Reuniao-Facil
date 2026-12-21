@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pauta
+      POSTGRES_PASSWORD: ${PAUTA_DB_PASSWORD:?Senha ausente}
+      POSTGRES_DB: pauta
+    ports:
+      - "127.0.0.1:55437:5432"
+    volumes:
+      - pauta_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pauta -d pauta"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  pauta_pg:
+

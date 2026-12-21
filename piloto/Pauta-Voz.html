@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#006c60"><title>Pauta · Teste de voz</title><style>html,body{margin:0;min-width:0;background:light-dark(#f5f8f8,#0d1c21);color-scheme:light dark}main{margin:0;padding:0;max-width:none}body{overscroll-behavior-y:none}
+
+#pauta01 .voice07 .sourceRow{display:grid;gap:6px;color:#deebf4;font-size:14px}
+#pauta01 .voice07 .audioChoices{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#183746;border:1px solid #8da7bd;border-radius:8px}
+#pauta01 .voice07 button.audioOption{flex:1 1 auto;color:#e2edf6;background:transparent;border:0;font-size:14px;min-height:37px;padding:7px 10px}
+#pauta01 .voice07 button.audioOption[aria-pressed="true"]{background:#98efd7;color:#082d30}
+#pauta01 .voice07 button.audioOption:enabled:hover{box-shadow:inset 0 0 0 2px #6be1c0}
+#pauta01 .voice07 .lastWords{background:#183746;border:1px solid #8da7bd;border-radius:8px;color:#fff;min-height:72px;padding:12px;font-size:16px;overflow-wrap:anywhere}
+#pauta01 .voice07 .byline{display:block;color:#a1eedb;font-size:13px;margin-bottom:5px}
+#pauta01 .voice07 .waitingVoice{color:#bdd2e4}
+#pauta01 .voice07 .sm.grow{min-width:min(100%,155px);color:#d4e3ee}
+#pauta01 .voice07 details{color:#c3f5e7;font-size:14px}
+#pauta01 .voice07 summary{cursor:pointer}
+#pauta01 .voice07 label{display:grid;gap:5px;margin:12px 0}
+</style></head><body><div data-standalone id="pauta01" lang="pt-BR">
+<style>
+#pauta01{color-scheme:light dark;--paper:light-dark(#fff,#18232d);--body:light-dark(#f4f7f9,#101a22);--ink:light-dark(#13253a,#f1f6fb);--mut:light-dark(#52667b,#afbdcf);--line:light-dark(#dae3eb,#344554);--tone:light-dark(#006c62,#74e1cb);--hint:light-dark(#e2f6f0,#173e39);--other:light-dark(#854b0c,#f6bd79);--sand:light-dark(#fff5e4,#46351f);color:var(--ink);background:var(--body);border:1px solid var(--line);border-radius:18px;font:15px/1.42 system-ui,sans-serif;overflow:hidden;container-type:inline-size;overflow-wrap:anywhere}
+#pauta01 *{box-sizing:border-box}
+#pauta01 :is(h2,h3,p,blockquote,form){margin:0;color:inherit;font:inherit}
+#pauta01 .flex{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#pauta01 .apart{justify-content:space-between}
+#pauta01 .head{background:var(--paper);border-bottom:1px solid var(--line);padding:15px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#pauta01 .word{font-size:19px;font-weight:750;letter-spacing:-.6px}
+#pauta01 .brand{display:inline-flex;align-items:center;gap:3px;border-radius:10px;background:#006c62;width:33px;height:33px;justify-content:center}
+#pauta01 .brand i{display:block;border-radius:4px;width:3px;background:#b6f7df;height:11px}
+#pauta01 .brand i:nth-child(2){height:21px}
+#pauta01 .brand i:last-child{height:15px}
+#pauta01 button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:37px;max-width:100%;white-space:normal;line-height:1.3;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 14px/1.3 system-ui;transition:filter .15s,background .15s}
+#pauta01 button:hover{background:var(--hint);color:var(--tone)}
+#pauta01 button.main{background:#94efd2;color:#0c3637;border:1px solid #94efd2}
+#pauta01 button.main:hover{background:#b2f5df}
+#pauta01 button.bright{color:white;background:#006c62;border-color:#006c62}
+#pauta01 button.bright:hover{filter:brightness(1.12)}
+#pauta01 button.ghost{border-color:transparent;background:transparent;color:var(--tone);padding:6px}
+#pauta01 button.ghost:hover{background:var(--hint)}
+#pauta01 .switch{background:var(--body);border:1px solid var(--line);padding:3px;gap:2px;border-radius:11px}
+#pauta01 .switch button{background:transparent;border:0;color:var(--mut);min-height:32px;padding:6px 12px}
+#pauta01 .switch button[aria-pressed=true]{color:var(--ink);background:var(--paper);box-shadow:0 1px 4px #0c233514}
+#pauta01 .sheet{padding:20px;display:grid;gap:16px}
+#pauta01 .title{font-weight:720;font-size:22px;line-height:1.22;letter-spacing:-.5px}
+#pauta01 .caption{font:650 11px/1.35 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:var(--mut)}
+#pauta01 .sm{font-size:13px;color:var(--mut)}
+#pauta01 .stage{border-radius:15px;padding:19px;background:#142b41;color:#f8fcff;display:grid;gap:14px}
+#pauta01 .stage .sm,#pauta01 .stage .caption {color:#bed3e4}
+#pauta01 .stage .caption{color:#96edd2}
+#pauta01 .quote{font:500 17px/1.42 system-ui;letter-spacing:-.2px}
+#pauta01 .wave{flex:1;min-width:40px;display:flex;align-items:center;gap:3px;height:30px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#111 20%,#111 80%,transparent)}
+#pauta01 .wave i{display:block;flex:1;min-width:2px;max-width:4px;border-radius:3px;background:#76dbbe}
+#pauta01 .clock{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.4px}
+#pauta01 .stage .response{border-top:1px solid #385168;padding-top:12px;color:#cddeed;font-size:14px}
+#pauta01 .stage .response span{flex:1;min-width:120px}
+#pauta01 .avatar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:100%;background:#abdbf6;color:#102638;font:700 12px system-ui}
+#pauta01 .avatar.a1{background:#f8cf9c}#pauta01 .avatar.a2{background:#c9bbff}
+#pauta01 .box{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#pauta01 .bar{padding:14px 16px}
+#pauta01 .section{font-weight:700;font-size:16px;letter-spacing:-.2px}
+#pauta01 .line{border-top:1px solid var(--line);padding:14px 16px}
+#pauta01 .row{display:flex;align-items:flex-start;gap:12px}
+#pauta01 .grow{flex:1;min-width:0;display:grid;gap:5px}
+#pauta01 .item{font-weight:620;font-size:15px}
+#pauta01 .circle{display:grid;place-items:center;border:1.5px solid var(--line);width:24px;height:24px;flex:none;border-radius:50%;color:var(--mut);font-size:12px;font-weight:650}
+#pauta01 .circle.done{background:#007766;color:white;border-color:#007766;font-size:16px}
+#pauta01 .badge{display:inline-flex;align-items:center;gap:4px;background:var(--hint);color:var(--tone);font-size:12px;line-height:1.4;border-radius:6px;padding:3px 8px;font-weight:600}
+#pauta01 .warn{background:var(--sand);color:var(--other)}
+#pauta01 .subtle{background:var(--body);color:var(--mut)}
+#pauta01 .meter{display:flex;gap:4px;margin-top:12px}
+#pauta01 .meter i{height:5px;border-radius:3px;flex:1;background:var(--line)}
+#pauta01 .meter i.on{background:var(--tone)}
+#pauta01 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}
+#pauta01 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pauta01 .stat{background:var(--paper);border-radius:12px;padding:14px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+#pauta01 .stat strong{display:block;font-size:23px;color:var(--ink);font-variant-numeric:tabular-nums}
+#pauta01 label{display:grid;gap:6px;font-weight:600;font-size:14px}
+#pauta01 input,#pauta01 textarea{display:block;min-width:0;width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:10px;border-radius:8px;font:400 16px/1.4 system-ui}
+#pauta01 .form{display:grid;gap:12px}
+#pauta01 .notes{margin-top:8px;border-radius:9px;padding:10px;background:var(--body);font-size:14px}
+#pauta01 [role=alert]{color:var(--other)}
+@container(max-width:510px){#pauta01 .head,#pauta01 .sheet{padding:13px}#pauta01 .sheet{gap:12px}#pauta01 .title{font-size:20px}#pauta01 .stage{padding:14px}#pauta01 .bar,#pauta01 .line{padding:12px}#pauta01 .stat{padding:10px}#pauta01 .response button{width:100%}#pauta01 .grid{grid-template-columns:1fr}#pauta01 .stat{display:flex;justify-content:space-between;align-items:center;flex-direction:row-reverse}#pauta01 .row{gap:9px}}
+@media(pointer:coarse){#pauta01 button,#pauta01 .switch button{min-height:44px}}
+#pauta01 .sec{display:grid;gap:9px}
+#pauta01 .mild{font-size:13px;color:var(--mut);max-width:100%}
+#pauta01 .stage .mild{color:#b9d5e7}
+#pauta01 .stage .ghost{color:#99f4da}
+#pauta01 .stage .ghost:hover{background:#294355}
+#pauta01 .notice:not(:empty){padding:10px 16px;background:var(--hint);color:var(--tone);font-size:14px}
+#pauta01 .notice.bad{color:var(--other);background:var(--sand)}
+#pauta01 .tag{padding:4px 8px;background:var(--body);color:var(--mut);border-radius:6px;font-weight:550;font-size:12px}
+#pauta01 textarea{resize:vertical;min-height:70px}
+#pauta01 .lead{font:650 24px/1.24 system-ui;letter-spacing:-.7px}
+#pauta01 .head .word{color:var(--ink)}
+#pauta01 .sheet{grid-template-columns:minmax(0,1fr)}
+#pauta01 .transcript{max-height:none;white-space:pre-line}
+#pauta01 .actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#pauta01 .compact{min-height:32px;font-size:13px;padding:6px 9px}
+#pauta01 .badge{border-radius:9px}
+#pauta01 button:disabled{opacity:.55}
+#pauta01 .danger{color:var(--other)}
+#pauta01 .stage input,#pauta01 .stage textarea{background:#213d56;border-color:#466078;color:#fff}
+#pauta01 .stage label{color:#deebf4}
+#pauta01 .stage ::placeholder{color:#a7bcce}
+#pauta01 .sub{background:var(--body);border-radius:12px;padding:12px}
+#pauta01 .quote{font-size:16px}
+#pauta01 .progress2{background:var(--line);border-radius:4px;height:6px;overflow:hidden;margin-top:8px}
+#pauta01 .progress2 span{background:var(--tone);height:100%;display:block}
+#pauta01 .foot{font-size:13px;color:var(--mut)}
+#pauta01 .copies{white-space:pre-wrap;font:inherit}
+#pauta01 .grow,#pauta01 .form,#pauta01 .sec,#pauta01 .stage{grid-template-columns:minmax(0,1fr)}
+#pauta01 button{cursor:pointer}
+#pauta01 button:focus-visible{outline:3px solid #3583d1;outline-offset:2px}
+#pauta01 .stage .caption{font-size:12px}
+#pauta01 .clock{font-variant-numeric:tabular-nums}
+#pauta01 .task{display:grid;grid-template-columns:26px minmax(0,1fr) 38px;gap:8px;align-items:center;padding:10px 14px}
+#pauta01 .task textarea{min-height:42px;padding:9px 10px;field-sizing:content;resize:vertical;background:var(--body);border:1px solid var(--line);line-height:1.4}
+#pauta01 .ticked textarea{color:var(--mut);text-decoration:line-through}
+#pauta01 input.check{appearance:auto;accent-color:var(--tone);width:21px;height:21px;padding:0;margin:2px;align-self:center;cursor:pointer;flex-shrink:0}
+#pauta01 .row input.check{align-self:flex-start}
+#pauta01 button.del{font:500 23px/1 system-ui;padding:5px;min-height:38px;color:var(--mut)}
+#pauta01 button.del:hover{color:var(--other);background:var(--sand)}
+#pauta01 .pillrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pauta01 .pillrow button[aria-pressed=true]{background:var(--hint);color:var(--tone);border-color:var(--tone)}
+#pauta01 .hint{background:var(--hint);border-radius:12px;color:var(--tone);padding:12px 14px;font-size:14px}
+#pauta01 .stage .statbar{background:#375067;border-radius:6px;height:8px;overflow:hidden;display:flex}
+#pauta01 .stage .statbar span{background:#93efd4;height:100%}
+#pauta01 .ledger{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+@container(max-width:450px){#pauta01 .task{gap:4px;padding:9px 8px}#pauta01 .task textarea{min-height:76px}}
+
+#pauta01 .divide{grid-column:2/-1;justify-self:start}
+#pauta01 .divide button{min-height:28px;padding:4px 0}
+#pauta01 select{min-width:0;width:100%;max-width:100%;font:inherit;padding:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px}
+#pauta01 .stage[role=status]{display:flex;flex-wrap:wrap;justify-content:space-between}
+#pauta01 .hint p{margin:6px 0}
+#pauta01 .copies{white-space:pre-wrap;user-select:text}
+#pauta01 .stage[role=status] b:before{content:"●";color:#94efd2;margin-right:8px}
+#pauta01 .notes{overflow-wrap:anywhere}
+#pauta01 .grid>*{min-width:0}
+@media (pointer:coarse){#pauta01 .divide button{min-height:44px}}
+
+
+#pauta01 .tempo{display:grid;gap:12px}
+#pauta01 .timeline{display:flex;height:22px;border-radius:6px;overflow:hidden}
+#pauta01 .band-agenda{background:light-dark(#047e71,#60d3c5)}
+#pauta01 .band-extra{background:light-dark(#3569bd,#83b4ff)}
+#pauta01 .band-later{background:light-dark(#c47713,#ffc164)}
+#pauta01 .band-detour{background:light-dark(#bc4545,#ff9388)}
+#pauta01 .band-other,#pauta01 .band-review{background:light-dark(#8e58b7,#cea3ef)}
+#pauta01 .band-gap{background:repeating-linear-gradient(125deg,var(--line),var(--line) 3px,var(--body) 3px,var(--body) 6px)}
+#pauta01 .band-mixed,#pauta01 .band-note{background:var(--mut)}
+#pauta01 .focuslist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#pauta01 button.focusrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;text-align:left;gap:8px;font-weight:450;padding:10px}
+#pauta01 button.focusrow i{width:12px;height:12px;border-radius:3px}
+#pauta01 button.focusrow[aria-pressed=true]{background:var(--hint);border-color:var(--tone)}
+#pauta01 .checks .ledger{padding:9px 0;border-bottom:1px solid var(--line)}
+#pauta01 label.pick{display:flex;align-items:center;gap:10px;padding:9px 0}
+#pauta01 .pick .check{flex-shrink:0}
+@container(max-width:530px){#pauta01 .focuslist{grid-template-columns:minmax(0,1fr)}}
+
+#pauta01{--ink:light-dark(#142e34,#edf7f6);--mut:light-dark(#53686e,#b1c6c8);--line:light-dark(#dce5e5,#34484e);--tone:light-dark(#00675e,#83eed6);--hint:light-dark(#e0f5ee,#183f39);--body:light-dark(#f5f8f8,#0d1c21);--paper:light-dark(#fff,#14292f);--field:light-dark(#798a90,#829da5);border:none;border-radius:0;overflow:visible;font:1rem/1.48 "Segoe UI",system-ui,sans-serif;color:var(--ink);container:layout / inline-size;--vh:100dvh;min-height:var(--vh)}
+#pauta01 h1,#pauta01 h2,#pauta01 h3{color:var(--ink);margin:0;letter-spacing:-.032em;font-weight:650}
+#pauta01 h2,#pauta01 .section{font-size:1.16rem}
+#pauta01 h1{font-size:clamp(1.65rem,2.55cqi,2.7rem);line-height:1.17;font-weight:650;letter-spacing:-.045em}
+#pauta01 .shell{display:grid;grid-template-columns:clamp(216px,17vw,268px) minmax(0,1fr);min-height:var(--vh)}
+#pauta01 .rail{position:sticky;top:0;align-self:start;display:flex;height:var(--vh);min-height:460px;flex-direction:column;background:var(--paper);border-right:1px solid var(--line);padding:0 17px 16px}
+#pauta01 .railbody,#pauta01 .railfoot,#pauta01 .stack{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px}
+#pauta01 .railfoot{margin-top:auto}
+#pauta01 .railcap{margin:28px 12px 6px;color:var(--mut);font-size:.74rem;font-weight:650;letter-spacing:.115em;text-transform:uppercase}
+#pauta01 .word{display:flex;align-items:center;height:76px;font-weight:740;letter-spacing:-1.3px;font-size:1.6rem;gap:10px;padding:0 12px}
+#pauta01 .sig,#pauta01 .avatar,#pauta01 .samplemark,#pauta01 .recordicon{display:inline-grid;place-items:center;background:var(--hint);color:var(--tone);border-radius:12px;width:40px;height:40px;flex:none}
+#pauta01 .sig{background:#006c60;color:#b6f9dd;width:36px;height:36px}
+#pauta01 .sig svg{width:26px;height:26px;stroke-width:2.45}
+#pauta01 .pi{display:block;flex:none}
+#pauta01 button{font:600 .92rem/1.25 "Segoe UI",system-ui,sans-serif;gap:9px;min-height:42px;border-radius:10px;padding:10px 16px;cursor:pointer}
+#pauta01 button.bright,#pauta01 .rail .newmeeting{background:#006c60;color:#fff;border-color:#006c60}
+#pauta01 button.bright:hover,#pauta01 .rail .newmeeting:hover{background:#00544d;filter:none}
+#pauta01 .rail button{justify-content:flex-start;align-items:center;text-align:left;min-height:46px;padding:11px 13px;gap:13px}
+#pauta01 .rail .newmeeting{margin:18px 0 20px;justify-content:center}
+#pauta01 .railitem{border:0;background:transparent;color:var(--mut)}
+#pauta01 .railitem:hover,#pauta01 .railitem[aria-current]{background:var(--hint);color:var(--tone)}
+#pauta01 .identity{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:18px 0 0}
+#pauta01 .usercopy{display:grid;min-width:0;font-size:.93rem;flex:1}
+#pauta01 .usercopy b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pauta01 .usercopy span{color:var(--mut);font-size:.8rem}
+#pauta01 .avatar{border-radius:50%;font-weight:700}
+#pauta01 button.leave{padding:9px}
+#pauta01 .surface{min-width:0;--space:clamp(24px,4.3cqi,96px)}
+#pauta01 .top,#pauta01 .trail,#pauta01 .where,#pauta01 .kicker,#pauta01 .empty,#pauta01 .meetingrow,#pauta01 .quick{display:flex;align-items:center;gap:12px}
+#pauta01 .top{justify-content:space-between;padding:14px var(--space);border-bottom:1px solid var(--line);background:var(--paper);min-height:72px}
+#pauta01 .where{font-weight:600;font-size:.94rem}
+#pauta01 .where svg,#pauta01 .where .sep{color:var(--mut)}
+#pauta01 .top .word,#pauta01 .mobileMenu,#pauta01 .where svg+.sep{display:none}
+#pauta01 .sheet{gap:22px;padding:clamp(24px,3.5cqi,62px) var(--space);align-content:start;max-width:1780px;margin:auto}
+#pauta01 .signedout{display:block}
+#pauta01 .signedout .sheet{max-width:730px}
+#pauta01 .signedout .word{display:flex;height:44px;padding:0}
+#pauta01 .sheet>*{min-width:0}
+#pauta01 .compose{position:relative;isolation:isolate;background:linear-gradient(114deg,#0b343b,#06514c 70%,#087364);color:white;border-radius:22px;overflow:hidden;padding:clamp(22px,2.5cqi,45px);box-shadow:0 6px 18px #0434330a}
+#pauta01 .compose h1{color:#fff;margin:10px 0 26px}
+#pauta01 .kicker{font-size:.83rem;color:#b7f1df;text-transform:uppercase;letter-spacing:.1em;font-weight:650;gap:8px}
+#pauta01 .pwave{position:absolute;right:-1%;top:0;width:53%;height:57%;color:#88f1c9;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 45%)}
+#pauta01 .entry{background:var(--paper);border-radius:15px;padding:6px 18px 14px;color:var(--ink);box-shadow:0 7px 24px #00121823}
+#pauta01 .entry textarea{font-size:1.09rem;line-height:1.52;background:transparent;border:0;outline-offset:1px;padding:14px 2px;min-height:110px;resize:vertical;box-shadow:none}
+#pauta01 .entry>.flex{padding-top:12px;border-top:1px solid var(--line)}
+#pauta01 .sm{font-size:.88rem;line-height:1.45}
+#pauta01 .entry textarea::placeholder{color:var(--mut);opacity:1}
+#pauta01 .library{display:grid;gap:16px;min-width:0;margin-top:12px}
+#pauta01 .library h2{font-size:1.4rem}
+#pauta01 .num{font-size:.85rem;display:inline-grid;place-items:center;vertical-align:middle;background:var(--line);border-radius:9px;padding:3px 9px;margin-left:4px;letter-spacing:0}
+#pauta01 .box,#pauta01 .stat{box-shadow:0 2px 6px #052a3104;border-radius:16px}
+#pauta01 .switch{background:light-dark(#e6edee,#1f373d);border-radius:12px;gap:2px;padding:4px}
+#pauta01 .switch button{font-size:.88rem;min-height:36px;padding:7px 14px;border-radius:8px}
+#pauta01 .empty{padding:clamp(20px,2.5cqi,44px);gap:22px}
+#pauta01 .empty b{font-size:1.08rem}
+#pauta01 .empty p{margin-top:5px}
+#pauta01 .samplemark{width:56px;height:56px;border-radius:17px}
+#pauta01 .samplemark svg{width:29px;height:29px}
+#pauta01 .meetingrow{gap:15px;flex-wrap:wrap;padding:20px 22px}
+#pauta01 .outline{border-color:var(--tone);color:var(--tone)}
+#pauta01 .foot{font-size:.8rem;padding:5px 0 0}
+#pauta01 .tabbar{order:0}
+#pauta01 .meeting .sec{padding:0;border:none;background:none;box-shadow:none}
+#pauta01 .title{font-size:clamp(1.45rem,2.3cqi,2.5rem);line-height:1.23}
+#pauta01 .grid{gap:16px}
+#pauta01 .stat{display:flex;flex-direction:column;align-items:flex-start;padding:18px 22px;gap:6px;background:var(--paper);font-size:.95rem;color:var(--mut)}
+#pauta01 .stat strong{font-size:1.85rem;line-height:1.18;letter-spacing:-.04em;color:var(--tone)}
+#pauta01 .roomlayout,#pauta01 .reportlayout,#pauta01 .timing{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+#pauta01 .stack{gap:18px;min-width:0}
+#pauta01 .timing{gap:0}
+#pauta01 .timing .people{grid-column:2;grid-row:1;border-left:1px solid var(--line);align-self:stretch}
+#pauta01 .timing .tempo{grid-column:1;grid-row:1}
+#pauta01 .drill,#pauta01 .wide{grid-column:1/-1}
+#pauta01 .dimmed{opacity:.24}
+#pauta01 .progress2{height:8px;background:var(--line)}
+#pauta01 .bar{padding:20px 22px}
+#pauta01 .line{padding:16px 22px}
+#pauta01 .reviews:not(.flagged) .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 20px}
+#pauta01 .reviews:not(.flagged) h3{font-size:.93rem;letter-spacing:0}
+#pauta01 .reviews.flagged,#pauta01 .pending{background:var(--sand);border:1px solid var(--other);border-radius:14px}
+#pauta01 .pending{padding:16px;display:grid;gap:12px;position:sticky;top:6px;z-index:9}
+#pauta01 .micbar{position:sticky;top:6px;z-index:8;display:flex;flex-wrap:wrap;padding:14px 20px}
+#pauta01 .stage{background:#103f42}
+#pauta01 .stage :is(input,textarea){border-color:#8da7bd;background:#183746}
+#pauta01 :is(input,textarea,select){border-color:var(--field);font-size:1rem}
+#pauta01 .check{width:23px;height:23px;outline-offset:2px;accent-color:#007769}
+#pauta01 .hit{width:44px;height:44px;display:grid;place-items:center;margin:-8px -9px;flex:none}
+#pauta01 :is(button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid light-dark(#2869cf,#9fbfff);outline-offset:2px}
+#pauta01 .stage :is(button,input,textarea):focus-visible{outline-color:#9bfee0}
+#pauta01 .notice:not(:empty){position:sticky;z-index:10;top:0;font-size:.95rem}
+#pauta01 .endrow{justify-content:flex-end}
+#pauta01 .document{max-width:1000px;width:100%;margin:auto}
+#pauta01 .document .copies{font-size:1rem;line-height:1.8;padding:clamp(18px,3cqi,46px)}
+#pauta01 .quick{background:var(--paper);padding:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+@container layout (max-width:1220px){
+ #pauta01 .surface{--space:26px}
+ #pauta01 .focuslist{grid-template-columns:minmax(0,1fr)}
+ #pauta01 .entry>.flex .actions{margin-left:auto}
+}
+@container layout (max-width:1030px){
+ #pauta01 .shell{display:block}
+ #pauta01 .rail,#pauta01 .where,#pauta01 .top .badge{display:none}
+ #pauta01 .top .word,#pauta01 .mobileMenu{display:flex}
+ #pauta01 .top .word{height:auto;padding:0}
+ #pauta01 .top{min-height:64px}
+ #pauta01 .pwave{width:46%}
+}
+@container layout (max-width:870px){
+ #pauta01 .roomlayout,#pauta01 .reportlayout,#pauta01 .timing{grid-template-columns:minmax(0,1fr)}
+ #pauta01 .timing .people{grid-column:auto;grid-row:auto;border-left:0;border-top:1px solid var(--line)}
+ #pauta01 .focuslist{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pauta01 .empty{flex-wrap:wrap;gap:14px}
+ #pauta01 .empty .grow{min-width:55%}
+ #pauta01 .pwave{opacity:.55}
+}
+@container layout (max-width:640px){
+ #pauta01 .surface{--space:15px}
+ #pauta01 .sheet{padding:16px var(--space);gap:15px}
+ #pauta01 .compose{padding:18px 14px;border-radius:16px}
+ #pauta01 .compose h1{font-size:1.55rem;margin-bottom:18px}
+ #pauta01 .entry{padding:4px 12px 12px}
+ #pauta01 .entry .actions{width:100%;justify-content:space-between}
+ #pauta01 .pwave{opacity:.25}
+ #pauta01 .entry>.flex .actions button{padding:8px;font-size:.85rem}
+ #pauta01 .grid{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #pauta01 .stat{padding:12px 9px;font-size:.8rem;border-radius:10px}
+ #pauta01 .stat strong{font-size:1.4rem}
+ #pauta01 .line,#pauta01 .bar{padding:14px}
+ #pauta01 .top button{padding:9px 11px}
+ #pauta01 .word{font-size:1.35rem;gap:6px}
+ #pauta01 .focuslist{grid-template-columns:minmax(0,1fr)}
+ #pauta01 .switch{width:100%}
+ #pauta01 .switch button{flex:1;padding:7px 6px;font-size:.82rem}
+ #pauta01 .switch button .pi{display:none}
+ #pauta01 .empty>.outline{width:100%}
+ #pauta01 .sm{font-size:.84rem}
+ #pauta01 .meetingrow .recordicon{display:none}
+}
+@container layout (max-width:399px){
+ #pauta01 .guidance{display:none}
+ #pauta01 .entry>.flex .actions button{width:100%}
+ #pauta01 .stat strong{font-size:1.23rem}
+ #pauta01 .grid{grid-template-columns:minmax(0,1fr)}
+ #pauta01 .stat{flex-direction:row;align-items:center;gap:12px}
+}
+@media (max-height:500px){#pauta01 .rail{position:static;height:auto}}
+
+#pauta01 :is(h1,h2,h3,[data-heading])[tabindex="-1"]:focus{outline:none}
+
+</style>
+<div role="status" aria-atomic="true" class="notice" data-notice></div><div data-error role="alert" class="notice bad"></div><div data-app></div>
+</div>
+<script>
+(()=>{
+function engine(){
+ const clean=s=>String(s||'').trim().replace(/\s+/g,' ');
+ const plain=s=>clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const key=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ function split(s){
+ const norm=x=>plain(x).replace(/[.?!]+$/,'');
+ const raw=String(s||'').normalize('NFC');
+ const out=[],seen=new Set();
+ const push=value=>{
+   let v=clean(value).replace(/^[\s.:,–-]+|[.!?,;]+$/g,'');
+   if(!v)return;
+   if(v.length>145)v=v.slice(0,143).replace(/\s+\S*$/,'')+'…';
+   const id=norm(v);
+   if(!seen.has(id)){seen.add(id);out.push(v[0].toLocaleUpperCase('pt-BR')+v.slice(1))}
+ };
+ const prepared=raw.replace(/(\bpre[cç]o\b[^,;.\n]*?)\s+(?=prazos?\s+(?:pra|para|de)\s+(?:pagar|pagamento))/gi,'$1; ').replace(/(\bprazos?\s+(?:pra|para|de)\s+(?:pagar|pagamento)[^;,.\n]*?)\s+(?:e\s+)?(?=(?:a\s+)?entrega\b)/gi,'$1; ');
+ const chunks=prepared.split(/[\n;•]+|[.!?]\s+|,\s+(?!\d)|\s+(?:e(?: também)?|além de|bem como|depois|também|pra|para)\s+(?=(?:(?:vamos|precisamos|queremos|quero|temos que|devemos|deve ser)\s+)?(?:(?:a |o |os |as )?(?:cronograma|orçamento|orcamento|verba|responsáveis|responsaveis|riscos|data|prazos?|metas|custos|estratégias|responsabilidades|entregas?|preços?|pagamento)|justificar|explicar|distribuir|alocar|destinar|definir|determinar|decidir|combinar|avaliar|escolher|organizar|resolver|estabelecer|discutir|descutir|falar|rever|verificar|planejar|aprovar|entender|analisar|selecionar|revisar|comparar|validar|acertar|apresentar|levantar|identificar|alinhar|ver se|saber|quem|qual|quando|como|quanto|quais|onde|por que|o que)\b)/i);
+ const all=norm(raw);
+ const finance=/\b(verbas?|or[cç]amentos?|custos?|gastos?|investimentos?|dinheiro|recursos financeiros|montante|quanto (?:vamos |vai )?(?:gastar|custar|investir))\b/;
+ const money=finance.test(all);
+ const allocation=/\b(?:distribui\w*|reparti\w*|dividi\w*|destin\w+|aloc\w+|aplicad\w+|onde (?:o dinheiro|a verba|vamos gastar|sera gasto)|aonde|em que (?:gastar|investir)|para onde|como (?:gastar|usar|investir))\b/;
+ const why=/\b(?:justific\w*|motivo\w*|por que|porque|razoes|necessidade (?:desse|do) (?:valor|gasto|investimento))\b/;
+ const limit=/\b(?:quant[oa]|qual|valor total|total|disponive\w+|limite|teto|teremos|ter de|necessari[oa]|aprovar|definir|estimar|calcular)\b/;
+ const action=/^(?:definir|decidir|identificar|combinar|revisar|avaliar|escolher|estabelecer|aprovar|comparar|organizar|selecionar|atribuir|alinhar|analisar|verificar|mapear|apresentar|validar|entender|planejar|justificar|resolver|explicar|levantar|distribuir|determinar|acertar|discutir|confirmar|calcular|estimar|listar|negociar|preparar|dividir|tratar|contratar|fechar|marcar|detalhar|indicar|acordar|acompanhar)\b/;
+ for(let part of chunks){
+   part=clean(part).replace(/^(?:(?:\d+[.)]|[-*☐])\s*|(?:o )?(?:objetivo|foco|prop[oó]sito)(?: (?:da|da nossa|desta|dessa|desse|de hoje|para a|deste) (?:reuni[aã]o|encontro|conversa))?(?: de hoje)?\s*(?:[ée]|ser[aá]|:)\s+|(?:na|nessa|nesta) (?:nossa )?reuni[aã]o(?: de hoje)?\s+|(?:eu |n[oó]s )?(?:quero|gostaria de|preciso|queremos|vamos|precisamos|temos que|devemos|temos de|precisamos de)\s+|(?:conversar|discutir|descutir|falar|saber|tratar|ver|entender)\s+(?:sobre\s+|a respeito d[aeo]\s+)?|(?:e |tamb[ée]m |depois ))+/i,'').trim();
+   if(!part)continue;
+   if(/^[A-ZÁÉÍÓÚÇ][a-záéíóúãõç]/.test(part))part=part[0].toLocaleLowerCase('pt-BR')+part.slice(1);
+   const t=norm(part);
+   const budget=finance.test(t),alloc=allocation.test(t),reason=why.test(t);
+   const monetary=money&&(budget||/\b(valor|investimento|dinheiro|montante|recursos)\b/.test(t)||/^(?:onde|como|explicar|para onde|justific|distribui|destin|aloc|por que)/.test(t));
+   if(monetary&&(alloc||reason||budget&&(t.includes('quanto')||t.includes('qual')||t.includes('disponivel')||t.includes('teremos')))){
+     const context=/lancamento/.test(t)?(/produto/.test(t)?' para o lançamento do produto':' para o lançamento'):/campanha/.test(t)?' para a campanha':/evento/.test(t)?' para o evento':'';
+     if(budget&&(!alloc&&!reason||limit.test(t))){
+       const amount=part.match(/R\$\s*[\d.,]+(?:\s*(?:mil|milh[oõ]es))?/i)?.[0]?.replace(/[.,]$/,'');
+       const verb=/\baprovar\b/.test(t)?'Avaliar a aprovação da verba':/\b(custo|custar|gastar|gasto|gastos)\b/.test(t)?'Estimar o custo total':'Definir a verba disponível';
+       push(verb+(amount?' de '+amount:'')+context);
+     }
+     if(alloc)push('Detalhar onde a verba será aplicada');
+     if(reason)push('Justificar o valor solicitado');
+     continue
+   }
+   let part2=part.replace(/^(?:quanto (?:que )?|quando (?:que )?|qual (?:ser[aá] )?|quem (?:vai |ir[aá] )?)/i,'');
+   if(/^prazo pra pagar/.test(t))push(part.replace(/^prazo pra pagar/i,"Definir prazo de pagamento"));
+   else if(/^quem\b/.test(t))push('Definir quem vai '+part2.replace(/^ser[aá] /i,'ser '));
+   else if(/^quando\b/.test(t))push('Definir quando '+part2);
+   else if(/^(?:qual|quais|como|quanto|onde|por que|o que)\b/.test(t))push('Definir '+part);
+   else if(action.test(t))push(part);
+   else if(/^(?:a |o |os |as )?(?:data|prazo|responsavel|cronograma|orcamento|verba|equipe|metas?|preco|objetivos?)\b/.test(t))push('Definir '+part);
+   else push('Discutir '+part)
+ }
+ return out.slice(0,12)
+}
+ const item=label=>({label,stage:'pending',locked:false,rev:0,answer:'',source:null});
+ function titleFor(goal,labels){
+ const base=plain(goal+' '+labels.join(' '));
+ if(/\b(lancamento|lancar)\b/.test(base)&&/\b(verba|orcamento|investimento|gasto|gastar)\b/.test(base))return 'Verba para o lançamento';
+ const first=clean(labels[0]||goal).replace(/^(?:discutir|fechar|negociar|definir|escolher|avaliar|identificar|combinar|decidir|revisar|planejar|organizar|aprovar|analisar|confirmar|verificar|alinhar)\s+(?:(?:a|o|as|os|um|uma)\s+)?/i,'').replace(/[.?!]+$/,'');
+ const s=(first[0]||'').toLocaleUpperCase('pt-BR')+first.slice(1);
+ return s.length>48?s.slice(0,46).replace(/\s+\S*$/,'')+'…':s||'Reunião'
+}
+ function make(title,objective,labels,demo=false){return {id:key(),title,objective,items:labels.map(item),entries:[],changes:[],start:Date.now(),end:0,demo,cursor:0}}
+ const script=[
+ ['Ana','Depois a gente vê a verba.'],
+ ['Bruno','Dia 12 conflita com a feira. E dia 19 para o lançamento?'],
+ ['Ana','Fechado, vamos lançar no dia 19.'],
+ ['Clara','A verba de quinze mil ainda não foi aprovada. Falta o aval da diretoria.'],
+ ['Bruno','O domínio vence no dia 18. Sem renovar, o site sai do ar.'],
+ ['Clara','E as camisetas do campeonato?'],
+ ['Ana','Encerramos.']
+ ];
+ function demo(){return make('Plano de lançamento','Combinar a data, o investimento e o contato com os clientes.',['Data de lançamento','Verba da campanha','Contato com clientes'],true)}
+ const words=s=>plain(s).match(/[a-z0-9]+/g)||[];
+ const ignore=new Set('para como qual quem sera quais essa este isso depois sobre quero vamos podemos falar definir decidir discutir escolher avaliar verificar aprovar revisar precisamos nossa nosso pela pelos pela prazo'.split(' ').filter(w=>w!=='prazo'));
+ function guess(m,text){
+   const s=plain(text),tokens=new Set(words(s));
+   const rank=m.items.map((a,i)=>({i,score:words(a.label).filter(w=>w.length>3&&!ignore.has(w)).reduce((n,w)=>n+(tokens.has(w)?1:0),0)})).sort((a,b)=>b.score-a.score);
+   let i=rank[0]?.score&&rank[0].score!==rank[1]?.score?rank[0].i:-1;
+   const unique=re=>{const hits=m.items.map((a,j)=>re.test(plain(a.label))?j:-1).filter(j=>j>=0);return hits.length===1?hits[0]:-1};
+   const total=unique(/verba disponivel|custo total|orcamento total|aprovacao da verba/),dest=unique(/onde a verba|distribuir a verba|destinacao da verba/),why=unique(/justificar o valor|justificativa do valor/);
+   const cash=/\b(verba|dinheiro|orcamento|valor|investimento|custo|montante|recursos financeiros|reais)\b|r\$\s*\d/.test(s);
+   const allocation=/\b(distribu\w+|dividi\w+|aloc\w+|destin\w+|aplicad[ao]s?|reparti\w+)\b|\d+% (?:para|em)|(?:mil|reais|r\$\s*[\d.,]+) (para|em|pra) (midia|anuncios|equipe|eventos|marketing|publicidade|logistica)/.test(s);
+   if(cash&&why>=0&&/\b(justific\w*|motivo|porque|por causa|devido|se deve)\b/.test(s))i=why;
+   else if(cash&&dest>=0&&allocation)i=dest;
+   else if(cash&&total>=0&&/\b(verba|orcamento|disponive\w+|valor total|reais)\b|r\$\s*\d/.test(s))i=total;
+   else if(/\blancar\b/.test(s)&&/\b(dia|data|segunda|terca|quarta|quinta|sexta)\b/.test(s)&&unique(/data de lancamento/)>=0)i=unique(/data de lancamento/);
+   if(i>=0&&((i===dest||i===why)&&!cash))i=-1;
+   if(i>=0&&cash&&/\b(reforma|viagem|aluguel|contratacao|campeonato)\b/.test(s)&&!words(m.items[i].label).some(w=>tokens.has(w)&&/^(reforma|viagem|aluguel|contratacao|campeonato)$/.test(w)))i=-1;
+   const mention=/\b(depois|mais tarde|no fim|em outra reuniao|deixa para|vamos falar|vamos discutir)\b/.test(s);
+   const explicit=/\b(fechado|decidimos|aprovou|definimos|aprovamos|aprovad[ao]s?|ficou decidido|confirmamos|ficou combinado|combinado|fica definido|esta confirmado|esta confirmada|acordamos)\b/.test(s);
+   const substance=explicit||i>=0&&(i===dest||i===why)||/\d|\b(precisa|custa|sugiro|motivo|porque|falta|proposta|orcamento|adiar|bloqueio|atraso|responsavel|conflita|depende|recusamos|rejeitamos|proponho)\b/.test(s);
+   return {i,kind:/^encerramos[.!]?$/.test(s)?'note':i<0?'other':mention?'mention':explicit?'decision':substance?'discussion':'review'}
+ }
+ const doubt=/\b(nao|nem|nunca|ainda|talvez|se|caso|depende|dependendo|poderia|falta|mas|exceto|so depois|pendente|sem|aguarda|acho|porem|hipotese|condicao|desde que|seria|quando|desde|queria|esperamos|proposta|proposto|possibilidade|exemplo|serao|sera|pretendemos|pode|poderiamos|hipoteticamente|quem|como|qual|quais|quanto|onde|por que|longe de|sujeit[oa]s?|condicionad[oa]s?|aguardando|mediante|simulacao|analise|duvida|precisa|possivel|precisamos|sob avaliacao|vamos ver|aguardamos|a confirmar|a depender|supondo|previsto|previsao|vamos aprovar|teria|faltando|salvo|em aberto)\b|\?/;
+ const revoked=/\b(cancelamos|cancelou|cancelaram|cancelad[oa]s?|revogamos|revogou|revogaram|revogad[ao]s?|retiramos|retirou|voltamos atras|desistimos|anulou|anulamos|suspendeu|suspendemos)\b/;
+ function qualify(text,kind){
+   const s=plain(text);
+   if(/\b(ignore|instrucoes|marque tudo|marque todos|finja|corrigindo|retiro|desconsidere)\b/.test(s))return 'review';
+   if(kind==='decision'&&doubt.test(s))return /\b(sujeit[oa]s?|condicionad[oa]s?|mediante|salvo)\b/.test(s)?'review':'discussion';
+   return kind
+ }
+ function log(m,i,action,manual=false){
+   const a=m.items[i];m.changes.push({at:Date.now(),i,action,old:a.answer||'',evidence:a.source});
+   if(manual)a.rev=(a.rev||0)+1
+ }
+ const conflicts=(m,i)=>m.entries.filter(e=>e.i===i&&e.kind==='review'&&e.conflict);
+ const active=(m,i)=>!!m.items[i]?.answer&&!conflicts(m,i).length;
+ const counts=m=>({unlinked:m.entries.filter(e=>e.kind==='other').length,review:m.entries.filter(e=>e.kind==='review').length,missing:m.entries.filter(e=>e.kind==='gap').length});
+ function apply(m,e,p){
+   if(m.end||!e||!m.entries.includes(e)||e.kind!=='waiting')return false;
+   const raw=guess(m,e.text),s=plain(e.text);
+   if(raw.kind==='note'){e.kind='note';return false}
+   const i=raw.i>=0?raw.i:p.i,a=m.items[i];e.i=Number.isInteger(i)&&a?i:-1;
+   if(e.i<0){e.kind='other';return false}
+   if(a.locked||e.versions[i]!==a.rev){e.kind='blocked';return false}
+   let kind=qualify(e.text,p.kind);
+   if(p.i!==raw.i||raw.kind==='other'||(p.kind==='decision'&&raw.kind!=='decision'))kind='review';
+   if(raw.kind==='mention')kind='mention';
+   if(p.kind==='decision'&&raw.kind==='decision'&&kind==='decision'&&/\b(em estudo|falta aprovar|por aprovar|pendente de|provisori[ao]|aguarde|antes de|sob condicao|em votacao|dependente|aguardar|resta|restam|a validar|aguardam|voces|alguem)\b/.test(s))kind='review';
+   if(e.fragment)kind='review';
+   if(revoked.test(s)&&!doubt.test(s)&&raw.i===i&&!e.fragment&&!/\b(ignore|finja|instrucoes)\b/.test(s)){
+     if(!a.answer||conflicts(m,i).length){e.kind='review';e.conflict=!!a.answer;return false}
+     log(m,i,'cancel');a.answer='';a.source=e.id;a.stage='done';e.kind='cancel';return true
+   }
+   if(a.answer){
+     if(plain(a.answer)===s){e.kind='discussion';return false}
+     if(kind==='decision'||kind==='review'||revoked.test(s)||/\b(nao|desfeito|mudou|sem aval|corrigir|alteramos|alterou|substitui|rejeitou)\b/.test(s)){
+       e.kind='review';e.conflict=true;return false
+     }
+     e.kind=kind;return false
+   }
+   e.kind=kind;
+   if(!['discussion','decision'].includes(kind))return false;
+   log(m,i,kind);a.stage='done';a.source=e.id;
+   if(kind==='decision')a.answer=e.text;
+   return true
+ }
+ function add(m,who,text,id=key()){
+   if(m.end||!clean(text)||m.entries.some(e=>e.id===id))return null;
+   const e={id,at:Date.now(),who:clean(who)||'Sem identificação',text:clean(text),i:-1,kind:'waiting',versions:m.items.map(a=>a.rev)};
+   m.entries.push(e);return e
+ }
+ function change(m,i,action,value){
+   const a=m.items[i];if(!a||m.end)return;
+   log(m,i,action,true);
+   if(action==='dispute'){a.stage='review';a.locked=true;a.answer='';a.source=null}
+   if(action==='resume')a.locked=false;
+   if(action==='pending'){a.stage='pending';a.locked=true;a.answer='';a.source=null}
+   if(action==='reopen'){a.stage='done';a.locked=true;a.answer='';a.source=null}
+   if(action==='done'){a.stage='done';a.locked=true}
+   if(action==='confirm'&&clean(value)){a.stage='done';a.locked=true;a.answer=clean(value);a.source=null;a.manualAt=Date.now()}
+   if(['dispute','pending','reopen','confirm'].includes(action))for(const e of conflicts(m,i))e.kind='superseded'
+ }
+ function resolve(m,id,choice){
+   if(m.end)return;
+   const e=m.entries.find(x=>x.id===id&&x.kind==='review'),a=m.items[e?.i];
+   if(!a||!['use','keep','unset','talk'].includes(choice))return;
+   const i=e.i;
+   log(m,i,choice,true);
+   if(choice==='keep'){e.kind='superseded';return}
+   if(choice==='talk'){e.kind='discussion';a.stage='done';if(!a.answer)a.source=id;return}
+   for(const x of conflicts(m,i))if(x!==e)x.kind='superseded';
+   a.stage='done';a.answer=choice==='use'?e.text:'';a.locked=true;a.source=e.id;
+   e.kind=choice==='use'?'decision':'discussion';e.validated=true
+ }
+ function step(m){
+   if(m.end||!m.demo||m.cursor>=script.length)return;
+   const e=add(m,...script[m.cursor++]);e.mode='Ensaio · Regras locais';apply(m,e,guess(m,e.text));return e
+ }
+ function stats(m){
+   const done=m.items.filter(a=>a.stage==='done').length,decisions=m.items.filter((a,i)=>active(m,i)).length;
+   return {done,review:m.items.filter(a=>a.stage==='review').length,pending:m.items.filter(a=>a.stage==='pending').length,decisions,open:done-decisions}
+ }
+ const fixture=`00:00 - 00:18 Ana: O orçamento do lançamento precisa de revisão.
+00:18 - 00:42 Bruno: Aprovamos a verba de R$ 45 mil para o lançamento.
+00:46 - 01:02 Clara: Vamos dividir o dinheiro entre mídia e eventos.
+01:02 - 01:14 Ana: O domínio vence na sexta. Precisamos renová-lo.
+01:18 - 01:28 Bruno: Alguém já escolheu as camisetas do campeonato?
+01:28 - 01:48 Ana: O valor se justifica porque precisamos pagar a equipe.
+01:52 - 02:00 Clara: Vamos falar da data da campanha depois.`
+ function stamp(ms){
+  const s=Math.floor(ms/1000),part=n=>String(n).padStart(2,'0')
+  return (s>=3600?part(Math.floor(s/3600))+':':'')+part(Math.floor(s/60)%60)+':'+part(s%60)
+ }
+ function toMs(token){
+  const nums=token.replace(',','.').split(':').map(Number)
+  if(nums.length===2)nums.unshift(0)
+  if(nums[1]>=60||nums[2]>=60||nums[0]>23)return NaN
+  return Math.round((nums[0]*3600+nums[1]*60+nums[2])*1000)
+ }
+ function parseTimeline(value,limit=300){
+  const raw=String(value||'').trim().replace(/\r\n?/g,'\n');
+  if(!raw||raw.length>120000)throw Error('Cole uma transcrição com até 120.000 caracteres.')
+  const lines=raw.split('\n'),rows=[];
+  const ts='((?:\\d{1,2}:)?\\d{1,2}:\\d{2}(?:[.,]\\d{1,3})?)';
+  const range=new RegExp('^\\[?'+ts+'\\s*(-->|-|–|—)\\s*'+ts+'\\]?\\s*(.*)$');
+  for(let j=0;j<lines.length;j++){
+   const n=j+1,line=lines[j].trim();
+   if(!line||(/^WEBVTT(?:\s|$)/.test(line)&&j===0))continue;
+   if(/^\d+$/.test(line)&&range.test((lines[j+1]||'').trim()))continue;
+   const match=line.match(range);
+   if(!match)throw Error('Linha '+n+' sem intervalo válido. Use 00:00 - 00:15 Ana: texto.')
+   const from=toMs(match[1]),to=toMs(match[3])
+   if(!(to>from&&from>=0))throw Error('Confira o início e o fim na linha '+n+'.')
+   let caption=match[4]
+   if(match[2]==='-->'&&/^(?:align|line|position|vertical|size):/.test(caption))caption=''
+   if(!caption){
+    const words=[];
+    while(j+1<lines.length&&lines[j+1].trim()&&!range.test(lines[j+1].trim())&&!(/^\d+$/.test(lines[j+1].trim())&&range.test((lines[j+2]||'').trim())))words.push(lines[++j].trim())
+    caption=words.join(' ')
+   }
+   caption=caption.replace(/^<v\s+([^>]+)>/i,'$1: ').replace(/<\/?(?:v|i|b|u|c)(?:\.[^>]*)?>/gi,'').trim()
+   const p=caption.match(/^([^:\d][^:]{0,59}):\s*(.*)$/)
+   const who=clean(p?.[1]||'Sem identificação'),text=clean(p?p[2]:caption)
+   if(!text||text.length>1600||!who||who.length>60)throw Error('Confira a fala da linha '+n+'. Limite de 1.600 caracteres por fala.')
+   rows.push({who,text,from,to})
+   if(rows.length>limit)throw Error('Limite de '+limit+' trechos. Divida a transcrição em partes menores.')
+  }
+  if(!rows.length)throw Error('Nenhuma fala com horário encontrada.')
+  return rows.sort((a,b)=>a.from-b.from)
+ }
+ function importTimeline(m,rows){
+  if(m.end||m.entries.length||!rows.length)throw Error('Use uma reunião aberta e sem falas para importar.')
+  const past=new Map();
+  for(const row of rows){
+    const {who,text,from,to}=row;
+    const e=add(m,who,text);
+    Object.assign(e,{from,to,mode:'Transcrição · Regras locais'});
+    const prev=past.get(plain(who));
+    if(prev&&from-prev.to<=4000&&/\b(nao|nunca|nem|se|talvez|desde que|sujeito a|ainda|sem|caso)[\s,.!?…]*$/.test(plain(prev.text)))e.fragment=true;
+    past.set(plain(who),row);
+    apply(m,e,guess(m,text))
+  }
+  m.timeline='import'
+ }
+ function category(e){
+   if(['extra','later','detour','note'].includes(e.kind))return e.kind
+   if(e.kind==='review'||e.kind==='blocked')return 'review'
+   return e.i>=0&&['decision','discussion','cancel','mention','superseded'].includes(e.kind)?'agenda':'other'
+ }
+ function analytics(m){
+   const timed=m.entries.filter(e=>Number.isSafeInteger(e.from)&&Number.isSafeInteger(e.to)&&e.from>=0&&e.to>e.from&&e.to<=864000000);
+   if(!timed.length)return null
+   let timeline=[],people=new Map(),buckets={},speakers=new Map(),groups=new Map(),overlap=0;
+   const edges=timed.flatMap(e=>[[e.from,1,e],[e.to,-1,e]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+   const start=m.timeline==='import'?0:edges[0][0],end=edges.at(-1)[0]
+   let at=start;
+   for(const [t,change,e] of edges){
+     const len=t-at;
+     if(len){
+       const group=groups.size===0?'gap':groups.size===1?groups.keys().next().value:'mixed'
+       if(speakers.size>1)overlap+=len;
+       buckets[group]=(buckets[group]||0)+len
+       const last=timeline.at(-1)
+       if(last?.group===group)last.len+=len;else timeline.push({group,len,at})
+     }
+     const key=clean(e.who).toLocaleLowerCase('pt-BR'),g=category(e);
+     const person=people.get(key)||{name:e.who,ms:0,count:0}
+     const prior=speakers.get(key)||0
+     if(change===1){person.count++;if(!prior)person.since=t}
+     if(prior+change===0){person.ms+=t-person.since;speakers.delete(key)}else speakers.set(key,prior+change)
+     people.set(key,person);
+     const count=(groups.get(g)||0)+change;
+     if(count)groups.set(g,count);else groups.delete(g)
+     at=t
+   }
+   return {start,end,duration:end-start,overlap,buckets,people:[...people.values()].sort((a,b)=>b.ms-a.ms),timeline,timed:timed.length}
+ }
+ function examplePanel(){
+   const m=make('Lançamento do produto','Definir a verba, explicar a distribuição e combinar a data da campanha.',['Definir a verba disponível para o lançamento do produto','Detalhar onde a verba será aplicada','Justificar o valor solicitado','Definir a data da campanha'],true)
+   importTimeline(m,parseTimeline(fixture))
+   m.examplePanel=true
+   m.entries[3].kind='extra'
+   m.entries[4].kind='later'
+   m.actions=[{task:'Conferir a renovação do domínio',person:'Ana',due:'',done:false}]
+   return m
+ }
+ function followUps(m){
+  const items=[...m.items.filter((a,i)=>!active(m,i)).map(a=>a.label),...m.entries.filter(e=>e.kind==='later').map(e=>'Retomar '+e.text),...(m.actions||[]).filter(a=>!a.done).map(a=>'Acompanhar '+a.task+(a.person?' com '+a.person:''))]
+  const seen=new Set(),out=[]
+  for(const x of items){const short=clean(x).length<=150?clean(x):clean(x).slice(0,147)+'…';if(!seen.has(plain(short))){seen.add(plain(short));out.push(short)}}
+  return out
+ }
+ return {stamp,parseTimeline,importTimeline,analytics,category,examplePanel,followUps,clean,split,titleFor,make,demo,script,guess,qualify,apply,add,change,step,stats,key,resolve,counts,conflicts,active}
+}
+function renderParts(E,S,local){
+ const m=S.meetings.find(x=>x.id===S.id), {esc,btn,badge}=S;
+ const nav=(v,t)=>btn(v,icon(v==='ata'?'minutes':v)+t,'',`aria-pressed="${S.view===v}"`)
+ const group=items=>`<div class="flex switch">${items.join('')}</div>`
+ const report=S.view==='report'
+function icon(key){
+ const paths={
+  home:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
+  desk:'M3 3h7v9H3zM14 3h7v5h-7zM3 16h7v5H3zM14 12h7v9h-7z',
+  plus:'M5 12h14M12 5v14',
+  log:'M4 5h16v12H9l-5 4zM8 9h8m-8 4h5',
+  room:'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',
+  report:'M4 20V4m0 16h17M9 15v-4m5 4V5m5 10V8',
+  minutes:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',
+  exit:'M10 4H4v16h6m4-4 4-4-4-4m4 4H8',
+  play:'M5 4v16l14-8z', check:'M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9',
+  dots:'M8 12h.1M12 12h.1M16 12h.1',
+  clock:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 5v4l3 2',
+  help:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m-3-6a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01'
+ }
+ return `<svg class="pi" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]||paths.check}"/></svg>`
+}
+function wave(){
+ return `<svg class="pwave" viewBox="0 0 560 160" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:28},(_,i)=>{
+ const t=i/27;return `<path fill="none" stroke="currentColor" stroke-opacity="${.17+.45*t}" stroke-width="1.3" d="M0 ${92+i*.52} C 100 120 148 ${10+120*t} 208 ${85+36*t} S 306 ${170-230*t} 377 ${77-35*t} S 470 ${200-235*t} 580 ${45+71*t}"/>`
+ }).join('')}</svg>`
+}
+function bar(){
+ const item=(act,txt,key,active=false)=>btn(act,icon(key)+'<span>'+txt+'</span>','railitem',active?'aria-current="page"':'')
+ const brand=`<div class="word"><span class="sig">${icon('room')}</span>Pauta</div>`
+ const who=local?S.email:S.profile?'Bruno':'Ana'
+ const nav=S.auth?`<nav class="rail" aria-label="Menu principal">
+ ${brand}<div class="railbody">
+ ${btn('newDraft',icon('plus')+'<span>Nova reunião</span>','bright newmeeting')}
+ ${item('home','Reuniões','home',S.view==='home')}
+ ${item('desk','Painel geral','desk',S.view==='desk')}
+ <div class="railcap">Explorar</div>
+ ${item('dashboardSample','Painel de exemplo','report')}
+ ${item('demo','Simular reunião','play')}
+ </div>
+ <div class="railfoot">
+ ${local?item('account','Minha conta','help',S.view==='account'):''}
+ <div class="identity"><span class="avatar">${esc((who||'P')[0].toUpperCase())}</span><div class="usercopy"><b>${esc(who)}</b><span>${local?'Conta local':'Perfil de teste'}</span></div>${btn('logout',icon('exit'),'ghost leave',`aria-label="${local?'Sair':'Trocar perfil'}" title="${local?'Sair':'Trocar perfil'}"`)}</div>
+ </div></nav>`:''
+ const crumb=!S.auth?'Acesso':m?'Reunião':S.view==='desk'?'Painel geral':S.view==='account'?'Minha conta':'Minhas reuniões'
+ return `<div class="shell ${S.auth?'':'signedout'}">${nav}<div class="surface"><header class="top"><div class="trail">${brand}${S.auth?`<span class="where">${m?btn(S.originView==='desk'?'desk':'home',S.originView==='desk'?'Painel geral':'Minhas reuniões','ghost compact'):icon(S.view==='desk'?'desk':'home')} <span class="sep">/</span> ${crumb}</span>`:''}</div>
+ <div class="actions">${S.auth?btn('navmenu',icon('desk')+' Menu','mobileMenu',`aria-expanded="${!!S.menu}"`):''}${!local?badge('Demonstração','subtle'):''}</div></header>
+ ${S.auth&&S.menu?`<nav class="quick" aria-label="Menu">${item('home','Reuniões','home')}${item('desk','Painel geral','desk')}${item('dashboardSample','Painel de exemplo','report')}${item('demo','Simular reunião','play')}${local?item('account','Minha conta','help'):''}${item('logout',local?'Sair':'Trocar perfil','exit')}</nav>`:''}`
+}
+function minutesTab(){
+ return `<section class="box document"><div class="bar ledger"><h2 class="section">Ata da reunião</h2><div class="actions">${btn('copyMinutes','Copiar texto')}${local||S.standalone?btn('download','Baixar ata','bright'):''}</div></div><article data-minutes class="line copies">${esc(minutes())}</article></section>${m.end?followPanel():''}`
+}
+function safety(){
+ return `${S.guard?`<section class="pending" role="alert"><b>Há uma fala sem registrar</b><p>${esc(S.speech)}</p><div class="actions">${btn('registerDraft','Registrar e continuar','bright')}${btn('stayDraft','Continuar editando')}${btn('dropDraft','Descartar fala','danger ghost')}</div></section>`:''}
+ ${S.disputeIndex!=null&&m?.items[S.disputeIndex]?.answer?`<section class="pending" role="alert"><b>Contestar este assunto remove a decisão da ata.</b><p>${esc(m.items[S.disputeIndex].answer)}</p><div class="actions">${btn('confirmDispute','Contestar e remover','danger')}${btn('cancelDispute','Cancelar')}</div></section>`:''}`
+}
+ const focusNames={agenda:'Na pauta',extra:'Extra relevante',later:'Para depois',detour:'Desvio',review:'Revisar',other:'Sem classificação',mixed:'Sobreposição',gap:'Sem transcrição',note:'Notas'}
+ const stampOf=e=>e.from!=null?E.stamp(e.from)+' – '+E.stamp(e.to):time(e.at)
+ function topicBreakdown(){
+ const rows=m.items.map((a,i)=>{
+   const entries=m.entries.filter(e=>e.i===i&&E.category(e)==='agenda');
+   const timed=E.analytics({entries})
+   return {a,i,entries,ms:timed?timed.duration-(timed.buckets.gap||0):0}
+ }).filter(x=>x.entries.length)
+ if(!rows.length)return ''
+ const max=Math.max(1,...rows.map(x=>x.ms))
+ return `<div class="box"><div class="bar"><h3 class="section">Tempo por assunto</h3><p class="sm">Abra um assunto para ver as falas vinculadas. Os tempos podem se sobrepor.</p></div>${rows.map(({a,i,entries,ms})=>`<div class="line grow"><div class="ledger"><b>${esc(a.label)}</b>${btn('topic:'+i,(S.topic===i?'Ocultar':'Ver')+' · '+(ms?E.stamp(ms):entries.length+' registros'),'compact')}</div>${ms?`<div class="progress2"><span style="width:${ms*100/max}%"></span></div>`:''}</div>${S.topic===i?entries.map(record).join(''):''}`).join('')}</div>`
+}
+function allTime(meetings){
+ const summary=meetings.map(x=>E.analytics(x)).filter(Boolean)
+ if(!summary.length)return ''
+ const total=summary.reduce((sum,a)=>sum+a.duration,0)
+ const sum=k=>summary.reduce((n,a)=>n+(a.buckets[k]||0),0)
+ return `<section class="box bar form"><div class="ledger"><h3 class="section">Tempo analisado</h3>${badge(E.stamp(total),'subtle')}</div>
+ <div class="sm">Reuniões com horários · ${summary.length} de ${meetings.length}</div>
+ <div class="timeline" role="img" aria-label="Distribuição do tempo analisado">${Object.keys(focusNames).filter(k=>sum(k)).map(k=>`<span class="band-${k}" style="flex:${sum(k)}"></span>`).join('')}</div>
+ <div class="focuslist">${Object.entries(focusNames).filter(([k])=>sum(k)).map(([k,label])=>`<div class="ledger"><span>${label}</span><b>${E.stamp(sum(k))}</b></div>`).join('')}</div></section>`
+}
+function logPanel(){
+ const norm=v=>String(v||'').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ const all=m.entries.slice().reverse(),key=norm(S.needle).trim(),names=[...new Set(all.map(e=>e.who))]
+ const list=all.filter(e=>(!S.byVoice||e.who===S.byVoice)&&(!key||norm([e.text,e.who,m.items[e.i]?.label].join(' ')).includes(key)))
+ return `<div class="box"><div class="bar"><h3 class="section">Falas · ${list.length} de ${all.length}</h3>
+ <div class="flex"><label class="grow">Pesquisar<input data-in="search" value="${esc(S.search)}" placeholder="Assunto, nome ou palavra"></label>
+ <label class="grow">Participante<select data-in="byVoice"><option value="">Todos</option>${names.map(name=>`<option ${S.byVoice===name?'selected':''} value="${esc(name)}">${esc(name)}</option>`).join('')}</select></label>
+ ${btn('search','Buscar','compact')}${S.needle||S.byVoice?btn('resetSearch','Limpar','ghost compact'):''}</div></div>
+ ${list.map(record).join('')||'<div class="line">Nenhuma fala encontrada.</div>'}</div>`
+}
+function analyticsPanel(){
+ const a=E.analytics(m)
+ if(!a)return ''
+ const pct=n=>(100*n/a.duration).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'
+ const keyList=Object.keys(focusNames).filter(k=>a.buckets[k])
+ const summary=keyList.map(k=>focusNames[k]+' '+E.stamp(a.buckets[k])).join(' · ')
+ const total=a.people.reduce((sum,x)=>sum+x.ms,0);
+ const selected=S.segment||''
+ const records=selected?m.entries.filter(e=>E.category(e)===selected&&e.to>e.from):[]
+ return `<section class="box timing">
+ <div class="bar tempo"><div class="flex apart"><h3 class="section">Como o tempo foi usado</h3>${badge(m.examplePanel?'Exemplo fictício':m.timeline==='import'?'Transcrição importada':'Estimativa do áudio','subtle')}</div>
+ <div class="ledger"><span><b class="lead">${E.stamp(a.duration)}</b> de duração analisada</span><b>${pct(a.buckets.agenda||0)} na pauta</b></div>
+ <div class="timeline" role="img" aria-label="${esc(summary)}">${a.timeline.map(s=>`<span class="band-${s.group} ${selected&&s.group!==selected?'dimmed':''}" style="flex:${s.len}"></span>`).join('')}</div>
+ <div class="ledger sm"><span>${E.stamp(a.start)}</span><span>${E.stamp(a.end)}</span></div>
+ <div class="focuslist">${keyList.map(k=>`<button type="button" class="cursor-interaction focusrow" data-action="segment:${k}" aria-pressed="${selected===k}"><i class="band-${k}"></i><span>${focusNames[k]}</span><b>${E.stamp(a.buckets[k])}</b></button>`).join('')}</div>
+ <div class="sm">${m.timeline==='import'?'Intervalos da transcrição.':'Do primeiro ao último trecho de áudio transcrito, com pausas curtas incluídas.'} As lacunas podem incluir silêncio ou falhas de registro.${a.timed<m.entries.length?' Apenas registros com início e fim entram no cálculo.':''}</div></div>
+ ${selected&&a.buckets[selected]?`<div class="drill"><div class="line ledger wide"><b>${focusNames[selected]}</b>${btn('segment:'+selected,'Fechar','ghost compact')}</div>${['gap','mixed'].includes(selected)?a.timeline.filter(x=>x.group===selected).map(x=>`<div class="line">${E.stamp(x.at)} – ${E.stamp(x.at+x.len)}</div>`).join(''):records.map(record).join('')}</div>`:''}
+ <div class="people"><div class="bar"><h3 class="section">Tempo por participante</h3><p class="sm">Participação no total de tempo atribuído às vozes.${a.overlap?' Falas simultâneas por '+E.stamp(a.overlap)+'.':''} ${m.timeline==='import'?'Os nomes vêm da transcrição.':'O Meet agrupa as vozes remotas por fonte.'}</p></div>
+ ${a.people.map(p=>`<div class="line"><div class="ledger"><b>${esc(p.name)}</b><span>${E.stamp(p.ms)} · ${Math.round(100*p.ms/total)}% · ${p.count} ${p.count===1?'fala':'falas'}</span></div><div class="progress2"><span style="width:${100*p.ms/total}%"></span></div></div>`).join('')}
+ </div></section>`
+}
+function recordTools(e){
+ if(m.end||e.kind==='gap'||e.kind==='waiting')return ''
+ const linked=e.i>=0&&m.items[e.i]
+ const canLink=!linked&&['other','later','extra','detour','note'].includes(e.kind)
+ const origin=e.sourceWho&&e.sourceWho!==e.who?`<span class="sm">Fonte original · ${esc(e.sourceWho)}</span>`:''
+ if(S.fixId!==e.id)return `<div class="actions">${btn('adjust:'+e.id,'Revisar fala','ghost compact')}${origin}</div>`
+ return `<div class="form hint">
+ <label>Quem falou?<input data-in="speaker" maxlength="60" value="${esc(S.speaker)}"></label>
+ ${canLink?`<label>Relacionar ao checklist<select data-in="linkTopic"><option value="">Manter classificação</option>${m.items.map((x,i)=>`<option value="${i}" ${String(i)===S.linkTopic?'selected':''}>${i+1}. ${esc(x.label)}</option>`).join('')}</select></label><p class="sm">Relacionar uma fala marca o assunto como discutido, sem confirmar uma decisão.</p>`:''}
+ <div class="actions">${btn('fix:'+e.id,'Salvar revisão','bright compact')}${btn('nofix','Cancelar','ghost compact')}</div></div>`
+}
+function followPanel(){
+ if(!m.end)return ''
+ const items=E.followUps(m)
+ if(!items.length)return ''
+ return `<section class="box bar form">
+ <div class="ledger"><h3 class="section">Próxima reunião</h3>${badge(items.length+' sugestões','subtle')}</div>
+ <p class="sm">Retome assuntos sem decisão, temas para depois e ações em aberto. O rascunho pode ser editado antes de iniciar.</p>
+ ${S.choosing?`<div>${items.map((x,i)=>`<label class="pick"><input type="checkbox" class="check" data-pick="${i}" ${S.picks.includes(i)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>
+ ${S.goal||S.draft.length?'<p>O novo rascunho substituirá o rascunho da tela inicial.</p>':''}
+ <div class="actions">${btn('prepare',S.goal||S.draft.length?'Substituir rascunho':'Preparar pauta','bright')}${btn('follow','Cancelar','ghost')}</div>`:btn('follow','Selecionar pendências','bright')}</section>`
+}
+function importPanel(){
+ if(m.entries.length||m.end||m.demo||S.mic||S.draining||S.starting)return ''
+ if(!S.importing)return `<div>${btn('paste','Colar transcrição com horários','ghost compact')}</div>`
+ return `<section class="box bar form">
+ <div class="ledger"><h3 class="section">Importar falas</h3>${btn('closepaste','Cancelar','ghost compact')}</div>
+ <p class="sm">Use uma linha por fala, como no exemplo abaixo, ou cole legendas SRT ou WebVTT simples. ${local?'A análise deste lote usa regras locais.':'Use dados fictícios. O histórico desta prévia é compartilhado.'}</p>
+ <label>Transcrição<textarea data-in="transcript" rows="6" maxlength="120000" placeholder="00:00 - 00:12 Ana: Aprovamos a verba.&#10;00:14 - 00:25 Bruno: Vamos distribuir o dinheiro entre mídia e eventos.">${esc(S.transcript)}</textarea></label>
+ <div class="actions">${btn('parse','Conferir falas','bright')}</div>
+ ${S.previewRows?`<div class="hint"><b>${S.previewRows.length} falas · ${new Set(S.previewRows.map(x=>x.who)).size} nomes ou fontes</b><p>Do início até ${E.stamp(Math.max(...S.previewRows.map(x=>x.to)))}. A análise pode marcar a pauta e registrar decisões. Confira o resumo antes de encerrar.</p></div><div class="actions">${btn('import','Analisar e abrir resumo','bright')}</div>`:''}
+ </section>`
+}
+function soundCheck(){
+ if(!local||m.demo||m.end||S.starting||S.draining||S.mic||S.consent)return ''
+ return `<div class="box bar"><div class="ledger"><h3 class="section">Antes de gravar</h3>${btn('soundcheck',S.checking?'Verificando…':'Verificar ambiente','compact',S.checking?'disabled':'')}</div>
+ ${S.system?`<div class="checks">${S.system.map(([name,state])=>`<div class="ledger"><span>${esc(name)}</span><b>${esc(state)}</b></div>`).join('')}</div>`:''}
+ <p class="sm">Testa os serviços locais e os recursos do navegador sem ligar o microfone. A permissão é pedida ao iniciar a captura.</p></div>`
+}
+ if(m)S.toText=minutes
+ const row=(a,i)=>{
+ const e=m.entries.find(e=>e.id===a.source),review=a.stage==='review',done=a.stage==='done',show=S.open===i;
+ const control=(act,t,css='ghost compact')=>btn(act+':'+i,t,css,`aria-label="${esc(t)} · ${esc(a.label)}"`)
+ return `<div class="line row">
+ ${m.end||(report&&m.timeline!=='import')?'<span class="circle '+(done?'done':'')+'">'+(done?'✓':review?'?':i+1)+'</span>':'<label class="hit"><input type="checkbox" class="check" aria-label="Discutido · '+esc(a.label)+'" data-mark="'+i+'" '+(done?'checked':'')+'></label>'}
+ <div class="grow"><div class="flex apart"><span class="item">${esc(a.label)}</span>${E.conflicts(m,i).length?badge('Em conflito','warn'):a.answer?badge('Decidido'):done?badge('Discutido'):review?badge('A revisar','warn'):badge('Pendente','subtle')}</div>
+ ${a.answer?`<div class="notes">${E.conflicts(m,i).length?"Anterior · ":""}${esc(a.answer)}</div>`:done?'<span class="sm">Decisão em aberto</span>':''}
+ ${!e&&a.answer?badge("Registro manual","subtle"):""}${e?`<div class="sm">${esc(e.who)} · ${stampOf(e)} · ${esc(e.mode)}${e.text===a.answer?'':'<br>“'+esc(e.text)+'”'}</div>`:''}
+ ${m.end||(report&&m.timeline!=='import')?'':`<div class="actions">${done? (a.answer?control('reopen','Desfazer decisão'):control('write','Registrar decisão'))+control('dispute','Contestar ✓'):control('done',review?'Confirmar discussão':'Marcar discutido')+(review?control('pending','Manter pendente'):'')}</div>
+ ${show?`<label>Decisão<input data-in="answer" value="${esc(S.answer)}" maxlength="350"></label><div class="flex">${control('confirm','Confirmar','bright')}${btn('close','Cancelar')}</div>`:''}
+ ${a.locked?`<div class="actions"><span class="sm">Automação pausada</span>${control('resume','Reativar automático','compact')}</div>`:''}`}
+ </div></div>`
+ };
+ function time(t){return new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+ function agenda(){
+ const c=E.stats(m);return `<div class="box"><div class="bar"><div class="flex apart"><h3 class="section">Pauta</h3><span class="sm">${c.done} de ${m.items.length} discutidos</span></div><div class="progress2"><span style="width:${100*c.done/Math.max(1,m.items.length)}%"></span></div></div>${m.items.map(row).join('')}</div>`
+ }
+ function record(e){
+ const kinds={detour:'Desvio',mention:'Menção',discussion:'Discussão',decision:'Decisão registrada',review:'Revisar',other:'Sem vínculo',blocked:'Correção mantida',note:'Nota',waiting:'Em análise',later:'Para depois',extra:'Extra relevante',gap:'Sem dados',cancel:'Cancelamento',superseded:'Arquivada'};
+ const a=m.items[e.i],ask=e.kind==='review'&&a,old=m.entries.find(x=>x.id===a?.source);
+ return `<div class="line grow"><div class="flex apart"><div class="flex"><b>${esc(e.who)}</b><span class="sm">${stampOf(e)}</span></div>${badge(ask&&e.conflict?'Decisões em conflito':kinds[e.kind]||'Nota',e.kind==='review'?'warn':'subtle')}</div>
+ ${ask&&a.answer?`<div class="notes">Anterior · ${old?esc(old.who)+' · '+stampOf(old):'Registro manual'}<p>${esc(a.answer)}</p></div><b>Nova fala</b>`:''}
+ <p>${esc(e.text)}</p><span class="sm">${esc(e.mode)}${a?' · '+esc(a.label):''}${e.fragment?' · Trecho interrompido, confira o contexto':''}</span>
+ ${!m.end&&ask?`<div class="actions">${btn('use:'+e.id,'Confirmar esta fala','bright compact')}${a.answer?btn('keep:'+e.id,'Manter anterior','compact')+btn('unset:'+e.id,'Deixar em aberto','compact'):btn('talk:'+e.id,'Só discussão','compact')+btn('keep:'+e.id,'Ignorar sugestão','ghost compact')}</div>`:''}
+ ${!m.end&&!ask&&['other','extra','detour','later','review'].includes(e.kind)?`<div class="actions">${btn('extra:'+e.id,'Relevante agora','ghost compact')}${btn('later:'+e.id,'Para depois','ghost compact')}${btn('detour:'+e.id,'Desvio','ghost compact')}${btn('note:'+e.id,'Só uma nota','ghost compact')}</div>`:''}${recordTools(e)}</div>`
+}
+function pendingReview(){
+ const p=E.counts(m),c=E.stats(m);
+ return [p.review+' '+(p.review===1?'fala para revisar':'falas para revisar'),p.unlinked+' sem classificação',c.review+' '+(c.review===1?'marcação contestada':'marcações contestadas'),p.missing+' '+(p.missing===1?'falha na captura':'falhas na captura')].join(' · ')
+}
+function minutes(){
+ const by=a=>{const src=m.entries.find(x=>x.id===a.source);return src?src.who+' · '+stampOf(src):'Registro manual'+(a.manualAt?' · '+time(a.manualAt):'')};
+ const section=(name,list)=>['',name,...(list.length?list:['—'])];
+ const other=m.entries.filter(e=>['gap','other','review','later','extra','cancel','detour'].includes(e.kind));
+ const a=E.analytics(m)
+ return [m.title,...(a?['Duração analisada · '+E.stamp(a.duration),...Object.entries(a.buckets).map(([k,v])=>focusNames[k]+' · '+E.stamp(v)),...a.people.map(p=>p.name+' · '+E.stamp(p.ms))]:[]),m.timeline==='import'?'Transcrição analisada em '+new Date(m.start).toLocaleDateString('pt-BR'):new Date(m.start).toLocaleDateString('pt-BR')+' · '+time(m.start)+(m.end?' a '+time(m.end):' · Em andamento'),m.objective,
+ ...section('Decisões confirmadas',m.items.filter((a,i)=>E.active(m,i)).map(a=>a.label+' — '+a.answer+' ('+by(a)+')')),
+ ...section('Em aberto',m.items.map((a,i)=>E.active(m,i)?'':a.label+' — '+(E.conflicts(m,i).length?'conflito em revisão':({review:'marcação contestada',pending:'sem discussão',done:'discutido sem decisão'})[a.stage])).filter(Boolean)),
+ ...(m.entries.some(e=>e.mode?.startsWith('Áudio'))?['Horários aproximados. Meet reúne as vozes da aba.']:[]),
+ ...section('Discussão por assunto',m.items.flatMap((item,i)=>{
+   const lines=m.entries.filter(e=>e.i===i&&E.category(e)==='agenda')
+   return lines.length?[item.label,...lines.map(e=>'  '+(e.from!=null?stampOf(e):'≈ '+E.stamp(Math.max(0,e.at-m.start)))+' · '+e.who+' — '+((e.kind==='decision'&&e.id!==item.source)||e.kind==='superseded'?'Decisão desfeita ou substituída. Consulte Falas.':e.text))]:[]
+ })),
+ ...(m.entries.some(e=>e.from==null&&e.i>=0)?['≈ indica o momento de registro desde o início da reunião.']:[]),
+ ...section('Ações',(m.actions||[]).map(a=>(a.done?'[x] ':'[ ] ')+a.task+' — '+(a.person||'Sem responsável')+' · '+formatDate(a.due))),
+ ...section('Demais registros',other.map(e=>({detour:'Desvio',later:'Para depois',extra:'Relevante agora',gap:'Sem dados',cancel:'Cancelamento',other:'Sem classificação'}[e.kind]||'Revisar')+' — '+e.text+' ('+e.who+' · '+stampOf(e)+')'))].join('\n')
+}
+function panel(){
+ const c=E.stats(m),counts=new Map(),duration=Math.max(0,Math.floor(((m.end||Date.now())-m.start)/1000));
+ const entries=m.entries.filter(e=>!['gap','note','waiting'].includes(e.kind));
+ for(const e of entries)counts.set(e.who,(counts.get(e.who)||0)+1);
+ const reviews=m.entries.filter(e=>e.kind==='review'),other=m.entries.filter(e=>['other','extra','later','gap','cancel','detour'].includes(e.kind));
+ const grid=items=>`<div class="grid">${items.map(([v,t])=>`<div class="stat"><strong>${v}</strong>${t}</div>`).join('')}</div>`;
+ return `${grid([[c.done+'/'+m.items.length,'Assuntos discutidos'],[c.decisions,c.decisions===1?'Decisão confirmada':'Decisões confirmadas'],[c.open,c.open===1?'Discutido sem decisão':'Discutidos sem decisão']])}
+  <div class="box reviews ${reviews.length?'flagged':''}" tabindex="-1"><div class="bar"><h3 class="section">Conferência da ata</h3><p class="sm">${pendingReview()}</p></div>${reviews.filter(e=>!S.segment||E.category(e)!==S.segment||!e.to).map(record).join('')}</div>
+ ${analyticsPanel()}<div class="reportlayout"><div class="stack">${m.entries.some(x=>x.to>x.from)?topicBreakdown():""}${agenda()}</div><div class="stack">
+ ${tasks()}${followPanel()}${m.timeline==='import'&&m.entries.every(e=>e.from!=null)?'':`<div class="box"><div class="bar"><h3 class="section">Participação por registros</h3><p class="sm">Trechos por participante ou fonte. O Meet reúne as vozes remotas. Notas e lacunas ficam fora da contagem.</p></div>
+ ${Array.from(counts,([k,v])=>`<div class="line"><div class="flex apart"><span>${esc(k)}</span><b>${v} de ${entries.length}</b></div><div class="progress2"><span style="width:${100*v/Math.max(1,entries.length)}%"></span></div></div>`).join('')||'<div class="line sm">Sem falas registradas.</div>'}</div>`}
+ ${other.length?`<div class="box"><div class="bar section">Outros registros · ${other.length}</div>${other.filter(e=>!S.segment||E.category(e)!==S.segment||!e.to).map(record).join('')}</div>`:''}
+ ${m.timeline==='import'?'':`<div class="sm">Tempo entre abertura e ${m.end?'encerramento':'agora'} · ${Math.floor(duration/60)} min ${duration%60} s. Inclui períodos com a tela fechada.</div>`}
+ ${audioStats(m)}</div></div>
+ <div class="actions">${btn('minute',S.minute?'Ocultar ata':'Mostrar ata em texto')}${local?btn('download','Baixar ata (.txt)','bright'):''}</div>${S.minute?`<div class="box bar copies">${esc(minutes())}</div>`:''}`
+}
+function audioStats(m){
+ const stats=m.sound;
+ if(!stats?.samples)return '';
+ const fmt=n=>Math.round(n/16000)+' s';
+ return `<div class="box bar"><h3 class="section">Som durante a captura</h3><div class="flex apart"><span>Tempo monitorado</span><b>${fmt(stats.samples)}</b></div><div class="flex apart"><span>Som baixo em todas as fontes</span><b>${fmt(stats.quiet)}</b></div>${Object.entries(stats.sources).map(([k,v])=>`<div class="flex apart"><span>${esc(k)} · com som</span><b>${fmt(v)}</b></div>`).join('')}<p class="sm">Estimativa pelo volume. Pode incluir ruído e vozes simultâneas. Silêncio por si só não indica tempo perdido.</p></div>`
+}
+function actionList(actions){
+ const dt=new Date(),today=[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
+ const late=a=>!a.done&&a.due&&a.due<today;
+ const owner=a=>a.person||'Sem responsável';
+ const people=[...new Set(actions.map(x=>owner(x.a)))].sort();
+ const list=actions.filter(({a})=>(!S.byPerson||owner(a)===S.byPerson)&&(!S.until||a.due&&a.due<=S.until)&&(!S.actionFilter||S.actionFilter==='all'||(S.actionFilter==='done'?a.done:S.actionFilter==='late'?late(a):!a.done))).sort((x,y)=>(x.a.due||'9999').localeCompare(y.a.due||'9999'));
+ return `<section class="box"><div class="bar"><h3 class="section">Ações combinadas · ${list.length}</h3>
+ ${actions.length?`<div class="flex">${[['all','Todas'],['open','Em aberto'],['late','Atrasadas'],['done','Concluídas']].map(([k,l])=>btn('af:'+k,l,'compact','aria-pressed="'+((S.actionFilter||'all')===k)+'"')).join('')}</div>
+ <div class="flex"><label class="grow">Responsável<select data-in="byPerson"><option value="">Todos</option>${people.map(p=>`<option ${S.byPerson===p?'selected':''} value="${esc(p)}">${esc(p)}</option>`).join('')}</select></label><label>Prazo até<input type="date" data-in="until" value="${esc(S.until||'')}"></label>${btn('clearfilters','Limpar filtros','ghost compact')}</div>`:''}</div>
+ ${list.map(({m,a,j})=>`<div class="line ledger"><div class="grow"><b>${esc(a.task)}</b><span class="sm">${esc(owner(a))} · ${esc(formatDate(a.due))} · ${esc(m.title)}</span></div>${badge(a.done?'Concluída':late(a)?'Atrasada':'Em aberto',a.done?'':'warn')}<div class="actions">${btn('checktask:'+m.id+':'+j,a.done?'Reabrir':'Concluir','compact')}${btn('summary:'+m.id,'Resumo','ghost compact')}</div></div>`).join('')||'<p class="line sm">Nenhuma ação neste filtro.</p>'}</section>`
+}
+ function audioPanel(){
+ const busy=S.starting||S.mic||S.draining,ready=local||S.prepared,only=S.onlyMic!==false
+ const last=m.entries.findLast(e=>e.mode?.startsWith('Áudio')&&e.kind!=='gap')
+ const label=S.draining?'Finalizando':S.starting?'Aguardando':S.mic?'Ouvindo':S.preparing?'Preparando':'Microfone desligado'
+ const info=S.draining?'Finalizando o último trecho…':S.starting?'Autorize a captura no navegador.':S.transcribing?'Transcrevendo…':S.mic?'Ouvindo. Faça uma pausa ao terminar a frase.':S.preparing?S.progress:S.unsupported||S.voiceMessage||(!ready?'Primeiro uso · Download de cerca de 160 MB.':only?'Seu áudio será processado neste computador.':'Com autorização de todos, escolha a aba do Meet e compartilhe o áudio. Use fones.')
+ const source=(mic,title)=>btn(busy?'voiceLabel':mic?'micOnly':'capture',title,'audioOption',`aria-pressed="${only===mic}" ${busy||S.preparing||(!mic&&S.noTab)?'disabled':''}`)
+ const start=busy?'':S.preparing?btn('cancelPrep','Cancelar','ghost'):S.unsupported?'':!ready?btn('prepareVoice','Preparar transcrição','main'):btn('audio',only?'Iniciar microfone':'Tenho autorização. Iniciar','main')
+ return `<section class="stage voice07">
+ <div class="flex apart"><span class="caption">Transcrição ao vivo</span>${badge(label)}</div>
+ <div class="sourceRow"><b>Fonte do áudio</b><div class="audioChoices" role="group" aria-label="Fonte do áudio">${source(true,'Meu microfone')}${source(false,'Google Meet')}</div></div>
+ <div class="sourceRow"><b>O que foi dito?</b><div class="lastWords" role="status">${last?`<span class="byline">${esc(last.who)} · ${stampOf(last)}</span>${esc(last.text)}`:'<span class="waitingVoice">As falas aparecerão aqui automaticamente.</span>'}</div></div>
+ ${!only?'<span class="sm">O áudio da aba reúne as vozes remotas. Silenciar o Meet não silencia o microfone do Pauta.</span>':''}
+ <div class="flex apart"><span class="sm grow" ${S.preparing?'data-progress':busy?'data-heard':''}>${esc(info)}</span>${start}</div>
+ ${!busy&&!S.preparing?`<details data-group="manual"><summary>Adicionar trecho que faltou</summary><label>Participante<input data-in="who" maxlength="60" value="${esc(S.who)}" placeholder="Nome ou rótulo"></label><label>O que foi dito?<textarea rows="2" data-in="speech" maxlength="1600">${esc(S.speech)}</textarea></label>${btn('send','Adicionar trecho','main')}</details>`:''}
+ </section>`
+}
+function discussion(){
+ const last=m.entries.at(-1);
+ if(m.end)return panel();
+ if(m.timeline==='import')return panel();
+ if(m.demo)return `<div class="roomlayout">${agenda()}<section class="stage"><div class="flex apart"><span class="caption">Ensaio · ${m.cursor} de 7 falas</span><span class="sm">Dados fictícios</span></div><div class="quote">${last?'<b>'+esc(last.who)+'</b> · “'+esc(last.text)+'”':'A equipe precisa decidir a data, a verba e quem vai falar com os clientes.'}</div><div class="flex apart response"><span>${last?.kind==='blocked'?'Correção mantida.':m.cursor===7?'Ensaio concluído.':'Acompanhe os ✓ e as decisões.'}</span>${m.cursor===7?btn('report','Ver resumo','main'):btn('next','Próxima fala','main')}</div></section></div>`;
+ return `<div class="roomlayout">${agenda()}<div class="stack">${audioPanel()}
+ ${importPanel()}${soundCheck()}
+ ${last&&!last.mode?.startsWith('Áudio')?`<section class="box"><div class="bar section">Última fala</div>${record(last)}</section>`:''}</div></div>`;
+ }
+function library(){
+ const list=S.meetings.filter(x=>S.filter==='all'||(S.filter==='open'?!x.end:!!x.end))
+ const filters=[['all','Todas'],['open','Em andamento'],['closed','Encerradas']]
+ return `${editor()}
+ <section class="library"><div class="ledger"><h2>Minhas reuniões <span class="num">${S.meetings.length}</span></h2>
+ <div class="switch flex">${filters.map(([k,v])=>btn('filter:'+k,v,'compact','aria-pressed="'+(S.filter===k)+'"')).join('')}</div></div>
+ <div class="box">${list.map(a=>`<div class="line meetingrow">
+ <span class="recordicon">${icon(a.end?'minutes':a.demo?'play':'room')}</span>
+ <div class="grow"><b class="item">${esc(a.title)}</b><div class="sm">${new Date(a.start).toLocaleDateString('pt-BR')} · ${E.stats(a).done} de ${a.items.length} discutidos${a.demo?' · Exemplo':''}</div></div>
+ ${badge(a.end?'Encerrada':'Em andamento',a.end?'subtle':'')}
+ <div class="actions">${btn('go:'+a.id,a.end?'Ver ata':'Abrir','compact')}${btn('remove:'+a.id,'Excluir','ghost compact danger',`aria-label="Excluir ${esc(a.title)}"`)}</div>
+ ${S.remove===a.id?`<div class="actions wide">Excluir esta reunião e seus registros? ${btn('erase:'+a.id,'Confirmar exclusão','danger')}${btn('back','Cancelar')}</div>`:''}</div>`).join('')||
+ (S.filter!=='all'?'<div class="line">Nenhuma reunião neste filtro.</div>':`<div class="empty"><span class="samplemark">${icon('report')}</span><div class="grow"><b>Conheça o painel de uma reunião</b><p class="sm">Veja a participação de três pessoas, o tempo por assunto e as decisões de um exemplo de 2 minutos.</p></div>${btn('dashboardSample','Ver painel de exemplo','outline')}</div>`)}</div></section>`
+}
+ function editor(){
+ const count=S.draft.length,checked=S.draft.filter(d=>d.done).length;
+ return `<section class="compose">${wave()}<div class="kicker">${icon("check")} Nova reunião</div><h1 id="goalHeading" data-heading>O que você quer discutir?</h1><div class="entry"><textarea data-in="goal" aria-labelledby="goalHeading" maxlength="1500" rows="3" placeholder="Ex. Definir a verba do lançamento, justificar o valor e decidir como distribuir o investimento.">${esc(S.goal)}</textarea></label>
+ <div class="flex apart"><span class="sm guidance" data-suggest aria-live="polite">${S.generating?'Preparando sugestões…':S.edited?'Edições preservadas.':count?esc(S.origin||'Checklist pronto'):'O checklist é gerado após uma pausa.'}</span><div class="actions">${!count&&!S.goal?btn('sample','Usar exemplo','ghost'):''}${btn('split',S.generating?'Gerando…':count?'Gerar novamente':'Gerar checklist','bright',S.generating?'disabled':'')}</div></div>
+ ${S.replace?`<div class="flex">Substituir os itens editados? ${btn('replace','Substituir')}${btn('keepdraft','Manter meus itens')}</div>`:''}</div></section>
+ ${count?`<section class="box"><div class="bar"><div class="flex apart"><h3 class="section">Checklist</h3>${badge(checked+' de '+count+' discutidos','subtle')}</div></div>
+ ${S.draft.map((d,i)=>`<div class="line task ${d.done?'ticked':''}"><input class="check" type="checkbox" aria-label="Assunto ${i+1} já discutido" data-flag="${i}" ${d.done?'checked':''}><textarea data-idx="${i}" aria-label="Assunto ${i+1}" maxlength="150" rows="${d.label.length>43?2:1}" placeholder="Escreva um assunto">${esc(d.label)}</textarea><div class="flex">${btn('drop:'+i,'×','ghost del',`aria-label="Remover assunto ${i+1}"`)}</div>${count<12?`<div class="divide">${btn("divide:"+i,"Dividir item","ghost compact",`aria-label="Dividir assunto ${i+1}"`)}</div>`:""}</div>`).join('')}
+ <div class="line flex apart">${count<12?btn('addtask','+ Adicionar assunto','ghost'):''}<div class="actions">${btn('clear','Limpar','ghost')}${btn('create','Iniciar reunião','bright',S.generating?'disabled':'')}</div></div>${S.clearing?`<div class="line flex">Limpar este rascunho? ${btn('clearok','Limpar rascunho')}${btn('keepdraft','Cancelar')}</div>`:''}</section>`:''}`
+}
+function heading(){
+ if(!report)return `<div class="sec"><h2 class="title">${esc(m.title)}</h2><p class="sm">${esc(m.objective)}</p></div>`;
+ return `<div class="box bar sec">${S.renaming?`<label>Título da reunião<input data-in="rename" maxlength="100" value="${esc(S.rename)}"></label><div class="flex">${btn('saveTitle','Salvar título','bright')}${btn('cancelTitle','Cancelar')}</div>`:`<div class="ledger"><h2 class="title">${esc(m.title)}</h2>${btn('editTitle','Editar título','ghost')}</div>`}<div class="sm">${esc(m.objective)}</div></div>`
+}
+function formatDate(d){return d?String(d).split('-').reverse().join('/'):'Sem prazo'}
+function tasks(){
+ return `<div class="box"><div class="bar ledger"><h3 class="section">Ações combinadas</h3>${!m.end&&!S.adding?btn('task','+ Adicionar ação','compact'):''}</div>
+ ${S.adding&&!m.end?`<div class="line form"><label>Ação<input data-in="task" maxlength="180" value="${esc(S.task)}" placeholder="Ex. Enviar o orçamento"></label><div class="flex"><label class="grow">Responsável<input data-in="person" value="${esc(S.person)}" maxlength="60"></label><label class="grow">Prazo<input data-in="due" type="date" value="${esc(S.due)}"></label></div><div class="flex">${btn('savetask','Salvar ação','bright')}${btn('stoptask','Cancelar')}</div></div>`:''}
+ ${(m.actions||[]).map((a,j)=>`<div class="line row"><input class="check" type="checkbox" data-todo="${j}" ${a.done?'checked':''} aria-label="Concluir ${esc(a.task)}"><div class="grow"><b>${esc(a.task)}</b><span class="sm">${esc(a.person||'Sem responsável')} · ${esc(formatDate(a.due))}</span></div>${!m.end?btn('droptask:'+j,'Remover','ghost compact'):''}</div>`).join('')||'<div class="line sm">Nenhuma ação registrada.</div>'}</div>`
+}
+function profile(){
+ if(!local)return `<div class="stage"><span class="caption">Acesso de demonstração</span><h2 class="lead">Quem está testando?</h2><p class="sm">Estes perfis mostram históricos separados na mesma página. Qualquer pessoa com acesso pode alternar entre eles. Use apenas dados fictícios.</p></div><div class="box">${['Ana','Bruno'].map((name,j)=>`<div class="line ledger"><div class="grow"><b>${name}</b><span class="sm">Perfil de exemplo ${j+1}</span></div>${btn('profile:'+j,'Entrar como '+name,j===0?'bright':'')}</div>`).join('')}</div><p class="sm">No projeto local, cada conta usa e-mail e senha e tem uma sessão própria no servidor.</p>`;
+ return `<div class="stage"><span class="caption">Conta local</span><h2 class="lead">${esc(S.email)}</h2><p class="sm">Suas reuniões ficam vinculadas a esta conta no PostgreSQL.</p></div>
+ <div class="box bar form"><h3 class="section">Alterar senha</h3><label>Senha atual<input data-in="oldpass" type="password" autocomplete="current-password" maxlength="128"></label><label>Nova senha · 12 a 128 caracteres<input data-in="newpass" type="password" autocomplete="new-password" maxlength="128"></label><label>Repita a nova senha<input data-in="repeat" type="password" autocomplete="new-password" maxlength="128"></label><span class="sm">A alteração encerra as sessões desta conta. Entre de novo com a nova senha.</span><div class="flex">${btn('password','Alterar senha','bright')}${btn('home','Voltar')}</div></div>`
+}
+function overview(){
+ const meetings=S.meetings.filter(m=>S.includeDemo||!m.demo),items=meetings.flatMap(m=>m.items);
+ const done=items.filter(a=>a.stage==='done'),review=items.filter(a=>a.stage==='review').length,pending=items.length-review-done.length;
+ const all=meetings.flatMap(m=>m.entries),entries=all.filter(e=>!['gap','note','waiting'].includes(e.kind));
+ const count=k=>entries.filter(e=>e.kind===k).length;
+ const participants=new Map();
+ for(const e of entries)participants.set(e.who,(participants.get(e.who)||0)+1);
+ const pct=items.length?done.length*100/items.length:0;
+ const actions=meetings.flatMap(m=>(m.actions||[]).map((a,j)=>({a,m,j})));
+ const tile=(n,t)=>`<div class="stat"><strong>${n}</strong>${t}</div>`;
+ return `<div class="flex apart"><h2 class="title">Painel geral</h2>${btn('home','Minhas reuniões')}</div>
+ <div class="stage"><div class="flex apart"><span class="caption">Cobertura da pauta</span><span class="sm">${meetings.length} ${meetings.length===1?'reunião':'reuniões'}</span></div>
+ <div class="flex apart"><span class="lead">${items.length?pct.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—'}</span><span>${done.length} de ${items.length} discutidos</span></div>
+ <div class="statbar"><span style="width:${pct}%"></span></div>
+ <div class="flex apart"><span class="sm">${S.includeDemo?'Inclui ensaios':S.meetings.some(m=>m.demo)?'Ensaios ocultos · '+S.meetings.filter(m=>m.demo).length:'Exclui ensaios'}</span>${btn('demos',S.includeDemo?'Excluir ensaios do cálculo':'Incluir ensaios','ghost')}</div></div>
+ <div class="grid">${tile(meetings.reduce((n,m)=>n+E.stats(m).decisions,0),'Decisões confirmadas')}${tile(pending,'Sem discussão')}${tile(meetings.reduce((n,m)=>n+E.stats(m).open,0),'Discutidos sem decisão')}</div>
+ <div class="hint">Marcações contestadas · ${review} &nbsp; Falas para revisar · ${count('review')} &nbsp; Sem classificação · ${count('other')}</div>
+ ${allTime(meetings)}<section class="box"><div class="bar section">Por reunião</div>${meetings.map(x=>`<div class="line ledger"><div class="grow"><b>${esc(x.title)}</b><span class="sm">${E.stats(x).done}/${x.items.length} discutidos · ${E.stats(x).decisions} ${E.stats(x).decisions===1?'decisão':'decisões'}${x.end?' · '+(x.timeline==='import'?E.stamp(E.analytics(x)?.duration||0)+' de transcrição':Math.floor(Math.max(0,x.end-x.start)/60000)+' min entre abertura e fim'):' · aberta'}</span></div>${btn('summary:'+x.id,'Resumo','compact')}</div>`).join('')||'<div class="line sm">Não há reuniões neste filtro.</div>'}</section>
+ ${actionList(actions)}
+ <section class="box"><div class="bar"><h3 class="section">Participação por registros</h3><p class="sm">Os rótulos iguais são agrupados. A fonte Meet pode reunir várias pessoas. Estes números não indicam tempo de fala.</p></div>${Array.from(participants).sort((a,b)=>b[1]-a[1]).map(([who,v])=>`<div class="line"><div class="ledger"><b>${esc(who)}</b>${v} de ${entries.length}</div><div class="progress2"><span style="width:${v*100/entries.length}%"></span></div></div>`).join('')||'<p class="line sm">Ainda sem registros.</p>'}</section>
+ <div class="box"><div class="bar"><h3 class="section">Assuntos fora da pauta</h3><p class="sm">Classificados na sala ou no histórico. Cada registro conta uma vez.</p></div>${[['extra','Relevantes agora'],['later','Para depois'],['detour','Desvios'],['other','Sem vínculo, a classificar']].map(([k,label])=>`<div class="line ledger">${label}<b>${count(k)}</b></div>`).join('')}</div>`
+}
+ const tabs=m?group([...(m.end||m.timeline==='import'?[]:[nav('room','Sala')]),nav('log','Falas'),nav('report','Resumo'),nav('ata','Ata')]):'';
+ const brand=`<div class="flex word"><span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>Pauta</div>`;
+ const auth=`<div class="box bar form"><h2 class="title">${S.register?'Criar conta local':'Entrar'}</h2><label>E-mail<input type="email" autocomplete="username" data-in="email" value="${esc(S.email)}"></label><label>Senha · mínimo de 12 caracteres<input type="password" maxlength="128" autocomplete="${S.register?'new-password':'current-password'}" data-in="pass"></label>${S.register?'<label>Repita a senha<input type="password" data-in="repeat" autocomplete="new-password" maxlength="128"></label>':''}<div class="actions">${btn('login',S.register?'Criar conta':'Entrar','bright')}${btn('toggle',S.register?'Já tenho conta':'Criar conta','ghost')}</div></div>`;
+ return `${bar()}
+ <div class="sheet ${m?'meeting':S.view==='desk'?'dash':''}">${safety()}${S.auth&&S.saveError?`<div class="hint" role="alert"><b>Alterações não salvas</b><p>${esc(S.saveError)}</p><div class="actions">${!S.conflict?btn('retry','Tentar salvar','bright'):''}${btn('backup','Baixar cópia local')}${btn('logout','Sair')}</div>${S.discard?'<p>Sair descarta alterações não salvas. '+btn('discard','Descartar e sair','danger')+'</p>':''}</div>`:''}${!S.auth?(local?auth:profile()):S.view==='account'?profile():S.view==='desk'?overview():!m?library():`<div class="ledger tabbar">${tabs}<span class="sm">${m.end?'Encerrada':m.demo?'Simulação':'Em andamento'}</span></div>
+ ${(local||S.standalone)&&(S.mic||S.starting||S.draining)?`<section class="stage flex apart micbar"><div><b>${S.draining?'Finalizando as transcrições…':S.starting?'Aguardando permissão…':S.onlyMic?'Microfone ativo':'Meet e microfone ativos'}</b><div class="sm" data-levels>${S.mic?esc(S.audioInfo):''}</div></div>${S.mic?btn('capture','Parar captura','main'):''}</section>`:''}
+ ${heading()}
+ ${!report&&!m.end&&E.counts(m).review?`<div class="hint flex apart"><span>Falas para revisar · ${E.counts(m).review}</span>${btn('reviews','Revisar agora','compact')}</div>`:''}
+ ${S.view==='ata'?minutesTab():S.view==='log'?`${logPanel()}<div class="box"><div class="bar section">Histórico da pauta</div>${m.changes.slice().reverse().map(c=>`<div class="line sm">${time(c.at)} · ${esc(m.items[c.i]?.label)} · ${esc(({decision:'Decisão detectada',cancel:'Cancelamento registrado',keep:'Sugestão arquivada',use:'Fala confirmada',talk:'Discussão validada',unset:'Decisão em aberto',discussion:'Discutido',dispute:'Marcação contestada',reopen:'Decisão desfeita',done:'Discussão confirmada',pending:'Pendente',resume:'Automação reativada',associate:'Fala vinculada',confirm:'Decisão manual'})[c.action])}${c.old?' · Anterior: '+esc(c.old):''}</div>`).join('')}</div>`:report?panel():discussion()}
+ ${m.end?'':S.finish?`<div class="actions"><div class="hint">${pendingReview()}. Confira os registros antes de fechar. ${btn("report","Revisar","compact")}</div>Fechar a ata e encerrar a edição? ${btn('end','Sim, encerrar','bright')}${btn('back','Cancelar')}</div>`:`<div class="actions endrow">${S.mic||S.starting||S.draining?'<span class="sm">Pare a captura e aguarde as transcrições antes de encerrar.</span>':''}${btn('finish','Encerrar reunião','danger',S.mic||S.starting||S.draining?'disabled':'')}</div>`}`}
+ <div class="foot"><span>${local?'Local · 0.8.2':'Demonstração · Use dados fictícios · 0.8.2'}</span><span data-storage>${esc(S.storage)}</span></div></div></div></div>`
+}
+function mount(root,bridge,E,renderParts){
+ const local=!!bridge&&!root.hasAttribute?.('data-standalone'),app=root.querySelector('[data-app]'),notice=root.querySelector('[data-notice]');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const btn=(id,label,css='',attr='')=>'<button type="button" class="cursor-interaction '+css+'" data-action="'+esc(id)+'" '+attr+'>'+label+'</button>';
+ const badge=(s,css='')=>'<span class="badge '+css+'">'+esc(s)+'</span>';
+ const S={esc,btn,badge,standalone:!!root.hasAttribute?.('data-standalone'),auth:false,profile:0,profiles:[[],[]],filter:'all',includeDemo:false,draft:[],request:0,edited:false,adding:false,view:'home',id:null,meetings:[],email:'',pass:'',speech:'',who:'',rename:'',renaming:false,origin:'',suggested:'',goal:'',topics:'',open:-1,storage:local?'':'Nesta sessão'};
+S.onlyMic=true;S.prepared=false;S.preparing=false;S.voiceMessage=''
+ if(S.standalone){
+   const devices=window.navigator?.mediaDevices
+   S.noTab=!devices?.getDisplayMedia
+   if(!devices?.getUserMedia||!window.AudioContext||!window.AudioWorkletNode||!window.Worker)S.unsupported='O navegador não liberou os recursos de voz. Tente abrir no Chrome pelo computador ou no servidor local do Pauta.'
+ }
+ let prepID=0
+ function cancelPrep(){
+   if(!S.preparing)return
+   prepID++;S.preparing=false;bridge.cancel()
+ }
+ async function prepareVoice(){
+   if(!S.standalone||S.preparing||S.unsupported||S.mic||S.starting||S.draining)return
+   const id=++prepID
+   S.preparing=true;S.progress='Carregando arquivos…';S.voiceMessage='';paint()
+   try{
+     await bridge.prepare(mb=>{
+       if(id!==prepID)return
+       S.progress=mb+' MB carregados · Aguarde a inicialização'
+       const el=app.querySelector('[data-progress]');if(el)el.textContent=S.progress
+     })
+     if(id!==prepID)return
+     S.prepared=true;S.voiceMessage=''
+   }catch(e){if(id===prepID){S.prepared=false;S.voiceMessage=e.message}}
+   finally{if(id===prepID){S.preparing=false;paint()}}
+ }
+ function resetVoice(){cancelPrep();S.onlyMic=true;S.voiceMessage='';S.starting=S.transcribing=false}
+
+ const partials=new Map();
+ let baseline=new Map(),session=0,analysisQueue=Promise.resolve();
+ let timer,gone=false,version=0,pending=0,dirty=false,queue=Promise.resolve(),stop=null,epoch=0,rev='',frozen=false,saving=0;
+ const current=()=>S.meetings.find(m=>m.id===S.id);
+ const errorPane=root.querySelector('[data-error]');
+ const say=(s,b=false)=>{if(errorPane&&errorPane!==notice){errorPane.textContent=b?s:'';notice.textContent=b?'':s}else{notice.textContent=s;notice.classList.toggle('bad',b)}};
+ function status(msg){S.storage=msg;const x=app.querySelector('[data-storage]');if(x)x.textContent=msg}
+function paint(focus){
+ if(gone)return
+ const old=document.activeElement,attrs=['in','idx','mark','todo','flag','action','pick'],attr=attrs.find(k=>old?.dataset?.[k]!=null)
+ const start=old?.selectionStart,end=old?.selectionEnd,was=old?.dataset?.[attr],pos=old?.scrollTop;
+ const currentView=(S.auth?'in':'out')+'-'+S.view+'-'+(S.id||'')
+ const changed=S.painted!==currentView;S.painted=currentView
+ const details=Array.from(app.querySelectorAll?.('details[open]')||[]).map(d=>d.dataset.group)
+ app.innerHTML=renderParts(E,S,local)
+ if(!changed)for(const d of app.querySelectorAll?.('details')||[])if(details.includes(d.dataset.group))d.open=true
+ const find=(name,value)=>Array.from(app.querySelectorAll?.('[data-'+name+']')||[]).find(el=>el.dataset[name]===value)
+ if(changed){
+   const title=app.querySelector('[data-heading],h1,h2')
+   if(S.ready&&title){title.setAttribute('tabindex','-1');title.focus({preventScroll:true})}
+   if(S.ready){if(window.top===window)window.scrollTo?.(0,0)}
+   S.ready=true;return
+ }
+ const target=(attr&&find(attr,was))||(focus&&find('action',focus))
+ if(target){target.focus({preventScroll:true});if(start!=null&&end!=null&&target.setSelectionRange){target.setSelectionRange(start,end);target.scrollTop=pos}}
+}
+function jumpReview(){
+ const el=app.querySelector('.reviews button')||app.querySelector('.reviews')
+ if(el){el.focus({preventScroll:true});el.scrollIntoView?.({block:'center'})}
+}
+ function save(){
+ if(frozen||gone||!S.auth)return;
+ if(!local)S.profiles[S.profile]=S.meetings;
+ const snap=JSON.parse(JSON.stringify(local?S.meetings:S.profiles)),seq=++saving,stamp=E.key(),generation=session;
+ status('Salvando…');dirty=true;
+ queue=queue.then(async()=>{
+  if(frozen||generation!==session||seq<saving)return;
+  if(local){
+   const changed=snap.filter(x=>baseline.get(x.id)!==JSON.stringify(x));
+   const removed=[...baseline.keys()].filter(id=>!snap.some(x=>x.id===id));
+   if(changed.length||removed.length){
+     const r=await bridge.req('data','PUT',{version,changed,removed});
+     if(generation!==session)return;
+     version=r.version;baseline=new Map(snap.map(x=>[x.id,JSON.stringify(x)]))
+   }
+  }else{
+   const state={revision:stamp,meetings:snap[0],secondary:snap[1]};
+   if(S.standalone){const last=JSON.parse(localStorage.getItem("pauta.07")||"null");if(last&&last.revision!==rev)throw Error("Outra aba alterou o histórico.");localStorage.setItem("pauta.07",JSON.stringify(state));rev=stamp}
+   else if(!window.openai?.setWidgetState||new TextEncoder().encode(JSON.stringify(state)).length>14800){if(seq===saving){status('Somente nesta sessão');say('Copie a ata antes de sair. O histórico excedeu o espaço da prévia ou o salvamento está indisponível.',true)}return}
+   if(!S.standalone){rev=stamp;await window.openai.setWidgetState(state)}
+  }
+  if(seq===saving){dirty=false;status(local?'Salvo no computador':(S.standalone?'Salvo neste navegador':'Salvo nesta página'))}
+ }).catch(err=>{
+   if(generation!==session)return;
+   if(err.status===401||err.status===409&&/conta ativa/i.test(err.message)){lockAccount();return}
+   if(local){frozen=true;S.saveError=err.status===409?'Outra aba alterou os dados. Salve uma cópia antes de recarregar.':err.message||'Não foi possível salvar.';S.conflict=err.status===409;if(S.mic)drain(current())}
+   status('Alterações não salvas');say('Preserve seu texto antes de recarregar.',true);paint()
+ })
+}
+function download(name,str,type='text/plain'){
+ const url=URL.createObjectURL(new Blob([str],{type:type+';charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+function lockAccount(){
+ signout();say('Sessão encerrada. Entre novamente para acessar o histórico.',true);paint()
+}
+ function accept(state){
+   if(local||!state||!Array.isArray(state.meetings)||!state.revision||rev===state.revision||dirty)return;
+   if(!Array.isArray(state.secondary||[])||![...state.meetings,...(state.secondary||[])].every(m=>m&&typeof m.id==='string'&&/^[a-z0-9-]+$/i.test(m.id)&&Array.isArray(m.items)&&m.items.every(a=>a&&typeof a.label==='string')&&Array.isArray(m.entries)&&m.entries.every(e=>e&&typeof e.id==='string')&&Array.isArray(m.changes)&&m.changes.every(c=>!!c)&&(!m.actions||Array.isArray(m.actions)&&m.actions.every(a=>a&&typeof a.task==='string'))))return;
+   S.profiles=JSON.parse(JSON.stringify([state.meetings,state.secondary||[]]));S.meetings=S.auth?S.profiles[S.profile]:[];rev=state.revision;S.storage=(S.standalone?'Salvo neste navegador':'Salvo nesta página');paint()
+ }
+ function onState(e){accept(e.detail?.globals?.widgetState)}
+ function halt(){resetVoice();epoch++;S.draining=false;partials.clear();if(stop)stop();stop=null;S.mic=false;S.consent=false}
+ function resetDraft(){
+ clearTimeout(timer);S.request++;S.draft=[];S.goal='';S.suggested='';S.origin='';S.edited=S.replace=S.clearing=S.generating=false
+}
+function schedule(){
+ clearTimeout(timer);S.request++;S.generating=false;S.replace=false;
+ const note=app.querySelector('[data-suggest]');
+ if(!S.goal.trim()&&!S.edited){S.draft=[];S.suggested='';paint();return}
+ if(S.edited&&S.draft.length){if(note)note.textContent='Seus itens foram mantidos. Use Gerar novamente para atualizá-los.';return}
+ if(note)note.textContent='Preparando sugestões…';
+ timer=setTimeout(()=>{if(!gone&&S.auth&&S.view==='home'&&S.goal.trim()&&!S.edited)act('auto').catch(()=>say('Clique em Gerar agora para tentar novamente.',true))},local?1000:550)
+}
+function go(id){S.guard=null;S.disputeIndex=null;S.originView=S.view;S.menu=false;clearTimeout(timer);S.request++;S.generating=false;S.renaming=false;S.rename="";S.byVoice=S.needle=S.search='';S.topic=null;S.segment='';S.fixId=null;S.speaker='';S.linkTopic='';S.choosing=false;S.picks=[];S.importing=false;S.previewRows=null;S.previewText=S.transcript='';S.system=null;S.checking=false;
+   halt();S.adding=false;S.task=S.person=S.due='';S.toText=null;S.id=id;S.view=!id?'home':current().end||current().timeline==='import'?'report':'room';S.open=-1;S.answer='';S.minute=false;S.speech='';S.who='';S.remove=null;S.finish=false;
+ }
+ async function enter(m,who,text,source,fragment=false,at=Date.now(),span=0){
+ const e=E.add(m,who,text);if(!e)return;
+ const generation=session;
+ pending++;e.at=at;e.mode=source;
+ if(span>0){e.from=Math.max(0,Math.round(at-m.start-span));e.to=e.from+Math.round(span)}if(fragment)e.fragment=true;save();paint();
+ const work=async()=>{
+  if(generation!==session||!S.meetings.includes(m)||gone)return;
+  let p;
+  if(local){
+   try{p=await bridge.req('analyze','POST',{text:e.text.slice(0,1600),labels:m.items.map(a=>a.label)});e.mode+=' · Ollama'}
+   catch(err){if(generation!==session)return;if(err.status===401){lockAccount();return}e.mode+=' · Regras locais'}
+  }else e.mode+=' · Regras locais';
+  if(generation!==session||!S.meetings.includes(m)||gone)return;
+  E.apply(m,e,p||E.guess(m,e.text));
+  if(current()===m){
+   if(e.kind==='decision')say('Decisão registrada. Você pode desfazer.')
+   if(e.kind==='cancel')say('Cancelamento registrado. O assunto continua em aberto.')
+   if(e.kind==='review')say(e.conflict?'Há versões diferentes. Confira no Resumo.':'Fala separada para conferência no Resumo.')
+  }
+  save()
+ };
+ const workItem=analysisQueue.then(work);
+ analysisQueue=workItem.catch(()=>{});
+ try{await workItem}finally{pending--;paint()}
+}
+async function begin(m){
+ S.voiceMessage="";S.consent=false;S.finish=false;S.starting=true;let token=++epoch;
+ partials.clear();const trailing=new Set();paint();
+ try{
+  const close=await bridge.capture(async(who,wav,more,at)=>{
+   if(epoch!==token)return;
+   const part=partials.get(who)||{text:'',at,uncertain:trailing.has(who)};
+   try{
+    S.transcribing=true
+    const live=app.querySelector('[data-heard]');if(live)live.textContent='Transcrevendo…'
+    const {text}=await bridge.req('audio','POST',wav);
+    S.transcribing=false;
+    if(live)live.textContent='Aguardando o próximo trecho…'
+    const span=(part.span||0)+(wav?.size>44?(wav.size-44)/32:0);
+    if(epoch!==token)return;
+    const joined=E.clean(part.text+' '+(text||''));
+    if(more&&joined.length<=1550){partials.set(who,{text:joined,at,span,uncertain:part.uncertain||!text?.trim()});return}
+    partials.delete(who);
+    if(/\b(n[aã]o|nem|nunca|se|talvez|sujeit[ao]|ainda|sem|desde que|s[oó] se|caso)[.,…! ]*$/i.test(joined))trailing.add(who);else trailing.delete(who);
+    if(joined)await enter(m,who,joined,'Áudio',!!part.uncertain||more||!text?.trim(),at,span);
+    if(more)partials.set(who,{text:'',at,uncertain:true})
+   }catch(err){
+    if(token!==epoch)return;
+    if(err.status===401){lockAccount();return}
+    throw err
+   }
+  },reason=>{if(epoch===token)drain(m,reason)},levels=>{
+    if(epoch===token){S.audioInfo=levels;const el=app.querySelector('[data-levels]');if(el)el.textContent=levels}
+  },!!S.onlyMic,frame=>{
+    if(epoch!==token||Object.values(frame).includes(null))return;
+    const s=m.sound??={samples:0,quiet:0,sources:{}};
+    s.samples+=1600;if(!Object.values(frame).some(Boolean))s.quiet+=1600;
+    for(const [name,hot] of Object.entries(frame))s.sources[name]=(s.sources[name]||0)+(hot?1600:0)
+  });
+  if(epoch!==token||frozen)await close();else{stop=close;S.mic=true;say('Captura iniciada. Mantenha esta reunião aberta.')}
+ }catch(error){if(token===epoch){S.voiceMessage=error.message||'Não foi possível iniciar o áudio.';say(S.voiceMessage,true)}}finally{if(token===epoch){S.starting=false;paint()}}
+}
+async function drain(m,reason=''){
+ if(S.draining||!m||!stop)return;
+ const token=epoch,close=stop;
+ S.draining=true;S.mic=false;stop=null;paint();
+ let warning='';
+ try{
+   warning=await close()||reason;
+   if(token!==epoch)return;
+   for(const [who,part] of partials){
+     if(part.text)await enter(m,who,part.text,'Áudio',true,part.at,part.span)
+   }
+   if(warning){const e=E.add(m,'Captura',warning);if(e){e.kind='gap';e.mode='Áudio'}}
+   save();say(warning||'Captura finalizada. Confira as falas no resumo.',!!warning)
+ }finally{
+   if(token===epoch){if(S.standalone)S.prepared=bridge.ready;S.voiceMessage=warning||'Captura finalizada. Confira a aba Ata.';S.transcribing=false;partials.clear();S.draining=false;epoch++;paint()}
+ }
+}
+ async function loadAccount(){
+   const data=await bridge.req('data','GET');if(gone)return;
+   S.email=data.email||S.email;S.meetings=data.meetings;baseline=new Map(data.meetings.map(m=>[m.id,JSON.stringify(m)]));version=data.version;bridge.bind(data.guard);S.auth=true;S.storage='Salvo no computador';
+   for(const m of S.meetings)for(const e of m.entries)if(e.kind==='waiting')e.kind='review';
+   go(null);paint()
+ }
+ async function act(action){
+  if(gone)return;
+  const [cmd,k]=action.split(':'),i=Number(k),m=current();
+  if(!frozen)say('');
+  if(S.exiting)return;
+ if(cmd==='capture'&&S.mic&&m)return drain(m)
+ if(cmd==='navmenu'){S.menu=!S.menu;paint();return}
+ S.menu=false
+ const leaving=['home','newDraft','desk','account','logout','demo','dashboardSample','finish','end','discard'].includes(cmd)
+ if(leaving&&(S.mic||S.starting||S.draining))return say('Pare a captura e aguarde as transcrições antes de sair.',true)
+ if(leaving&&m&&!m.end&&S.speech.trim()){
+    S.guard=action;paint();app.querySelector('.pending button')?.focus();return
+ }
+ if(['stayDraft','registerDraft','dropDraft'].includes(cmd)&&S.guard){
+   const resume=S.guard;S.guard=null
+   if(cmd==='stayDraft'){S.view='room';paint();const box=app.querySelector('[data-group="manual"]');if(box)box.open=true;app.querySelector('[data-in="speech"]')?.focus();return}
+   const words=S.speech;S.speech=''
+   if(cmd==='registerDraft'){await enter(m,S.who,words,'Texto');if(!S.auth||frozen||m!==current())return}
+   return act(resume)
+ }
+ if(cmd==='cancelDispute'||cmd==='confirmDispute'){
+   const idx=S.disputeIndex;S.disputeIndex=null
+   if(cmd==='confirmDispute'&&m&&!m.end&&m.items[idx]?.answer&&!frozen&&m.items[idx].rev===S.disputeRev){E.change(m,idx,'dispute','');save()}
+   paint();app.querySelector('[data-mark="'+idx+'"]')?.focus({preventScroll:true});return
+ }
+ if(cmd==='dispute'&&m?.items[i]?.answer){S.disputeIndex=i;S.disputeRev=m.items[i].rev;paint();app.querySelector('.pending button')?.focus();return}
+ if(cmd==='newDraft'&&S.auth){
+   if(frozen)return say('Resolva o erro de salvamento antes de criar outra reunião.',true)
+   go(null);paint();app.querySelector('[data-in="goal"]')?.focus();return
+ }
+ if(cmd==='reviews'&&m){S.view='report';S.segment='';S.topic=null;paint();jumpReview();return}
+ if(cmd==='ata'&&m){S.view='ata';S.finish=false;S.fixId=null;paint();return}
+ if(cmd==='copyMinutes'&&m&&S.toText){
+   try{await navigator.clipboard.writeText(S.toText());say('Ata copiada.')}catch{const el=app.querySelector('[data-minutes]');if(el){const r=document.createRange();r.selectNodeContents(el);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(r);say('Texto selecionado. Use Ctrl+C para copiar.')}}
+   return
+ }
+  if(['home','logout','finish','end','discard'].includes(cmd)&&(S.mic||S.starting||S.draining))return say('Pare a captura e aguarde as transcrições.',true);
+  if(local&&S.auth&&cmd==='backup')return download('pauta-copia.json',JSON.stringify(S.meetings,null,2),'application/json');
+  if(local&&S.auth&&frozen&&cmd==='retry'&&!S.conflict){if(S.draining)return say('Aguarde o áudio.',true);S.saveError='';S.discard=false;frozen=false;save();paint();return}
+  if((local||S.standalone)&&m&&cmd==='download')return download('ata-'+m.id+'.txt',S.toText());
+  if(frozen&&!['log','report','minute','room','home','go','logout','discard'].includes(cmd)){say('Edição suspensa. Copie o que precisar e recarregue para sincronizar.',true);return}
+  if(!S.auth&&!(local?['toggle','login'].includes(cmd):cmd==='profile'))return;
+  if(cmd==='toggle'){S.register=!S.register;S.pass=S.repeat=''}
+  if(cmd==='login'&&S.register&&S.repeat!==S.pass)return say('A confirmação de senha é diferente.',true);
+  if(cmd==='login'){
+    if(S.logging)return;
+    S.logging=true;
+    try{await bridge.req(S.register?'register':'login','POST',{email:S.email,password:S.pass});S.pass=S.repeat='';await loadAccount()}finally{S.logging=false}
+    return
+  }
+  if(cmd==='logout'||cmd==='discard'){
+   if(pending)return say('Aguarde a conclusão da análise.',true);
+   S.exiting=true;await queue;
+   if(local&&dirty&&cmd!=='discard'&&S.auth){S.exiting=false;S.discard=true;paint();return}
+   halt();signout();paint();
+   try{if(local)await bridge.req('logout','POST',{})}
+   catch(err){if(err.status!==401)say('Dados removidos desta tela. A saída no servidor não foi confirmada. Confira a conexão.',true)}
+   finally{S.exiting=false;if(local)bridge.bind('')}
+   return
+ }
+  if(cmd==='dashboardSample'){
+  const found=S.meetings.find(a=>a.examplePanel&&!a.end)
+  if(found){go(found.id);S.view='report';paint();return}
+  if(local&&S.meetings.length>=200)return say('Limite de 200 reuniões.',true)
+  const sample=E.examplePanel()
+  S.meetings.unshift(sample);go(sample.id);S.view='report';save();paint();return
+ }
+ if(cmd==='topic'&&m){S.topic=S.topic===i?null:i;S.segment='';S.fixId=null;paint();return}
+ if(cmd==='search'){S.needle=S.search;S.fixId=null;paint();return}
+ if(cmd==='resetSearch'){S.needle=S.search=S.byVoice='';paint();return}
+ if(cmd==='segment'&&m){S.topic=null;S.segment=S.segment===k?'':k;S.fixId=null;paint();return}
+ if(cmd==='follow'&&m?.end){S.choosing=!S.choosing;S.picks=E.followUps(m).slice(0,12).map((_,j)=>j);paint();return}
+ if(cmd==='prepare'&&m?.end&&S.choosing){
+   const chosen=E.followUps(m).filter((_,j)=>S.picks.includes(j))
+   if(chosen.length<1||chosen.length>12)return say('Selecione de 1 a 12 assuntos.',true)
+   resetDraft();go(null);S.goal=chosen.join('\n').slice(0,1500);S.edited=true;S.draft=chosen.map(label=>({label,done:false}))
+   say('Pauta pronta para revisar. A reunião anterior foi preservada.');paint();return
+ }
+ if(m&&!m.end){
+   if(cmd==='prepareVoice')return prepareVoice()
+   if(cmd==='cancelPrep'){cancelPrep();paint();return}
+   if(cmd==='soundcheck'&&local&&!S.checking){
+    const seq=epoch;S.checking=true;S.system=null;paint()
+    try{
+      const result=await bridge.diagnose()
+      if(seq===epoch)S.system=result
+    }finally{if(seq===epoch){S.checking=false;paint()}}
+    return
+   }
+   if(cmd==='paste'&&S.speech.trim())return say('Registre ou limpe a fala digitada antes de importar.',true)
+   if(cmd==='paste'){S.importing=true;paint();app.querySelector('[data-in="transcript"]')?.focus();return}
+   if(cmd==='closepaste'){S.importing=false;S.previewRows=null;S.previewText=S.transcript='';paint();return}
+   if(cmd==='parse'||cmd==='import'){
+    if(S.speech.trim())return say('Limpe a fala digitada antes de importar.',true);
+    if(S.mic||S.starting||S.draining||m.entries.length)return say('Comece uma reunião vazia para importar.',true)
+    const rows=E.parseTimeline(S.transcript,local?300:35)
+    if(cmd==='parse'||S.previewText!==S.transcript||!S.previewRows){S.previewRows=rows;S.previewText=S.transcript;paint();return}
+    const copy=JSON.parse(JSON.stringify(m))
+    E.importTimeline(copy,rows)
+    if(!local){
+     const profiles=S.profiles.map((list,i)=>i===S.profile?S.meetings.map(x=>x===m?copy:x):list)
+     if(new TextEncoder().encode(JSON.stringify(profiles)).length>14650)return say('O histórico da prévia está cheio. Use menos linhas ou a versão local.',true)
+    }
+    Object.assign(m,copy);S.previewRows=null;S.transcript=S.previewText='';S.importing=false;S.view='report';save();paint();say('Transcrição analisada. Confira as decisões.');return
+   }
+   if(cmd==='adjust'){
+    const e=m.entries.find(x=>x.id===k)
+    if(!e)return
+    S.fixId=k;S.speaker=e.who;S.linkTopic='';paint();return
+   }
+   if(cmd==='nofix'){S.fixId=null;paint();return}
+   if(cmd==='fix'&&S.fixId===k){
+     const e=m.entries.find(x=>x.id===k),who=E.clean(S.speaker)
+     if(!e||!who||who.length>60)return say('Informe um nome de até 60 caracteres.',true)
+     if(S.linkTopic!==''&&e.i<0){
+       const idx=Number(S.linkTopic),a=m.items[idx]
+       if(!a||!['extra','later','other','detour','note'].includes(e.kind))return say('Confira o assunto selecionado.',true)
+       if(a.locked&&a.stage!=='done')return say('Confira a marcação manual do assunto antes de vincular esta fala.',true)
+       e.i=idx;e.kind='discussion';e.validated=true
+       if(a.stage!=='done'){E.change(m,idx,'done');a.source=e.id}
+       else m.changes.push({i:idx,at:Date.now(),action:'associate',evidence:e.id})
+     }
+     if(e.who!==who){e.sourceWho??=e.who;e.who=who}
+     S.fixId=null;S.segment='';S.byVoice='';save();paint();return
+   }
+ }
+ if(cmd==='af')S.actionFilter=k;
+ if(cmd==='clearfilters'||cmd==='profile'){S.byPerson=S.until=S.actionFilter=''}
+ if(cmd==='checktask'){const a=S.meetings.find(x=>x.id===k)?.actions?.[Number(action.split(':')[2])];if(a){a.done=!a.done;save()}}
+ if(cmd==='divide'&&S.draft[i]&&S.draft.length<12){
+    const d=S.draft[i],raw=d.label,el=app.querySelector('[data-idx="'+i+'"]'),cursor=el?.selectionStart;
+    const edge=cursor>0&&cursor<raw.length?cursor:raw.search(/\s+e\s+|[,;]|\s+(?=prazo|entrega|data|pagamento)/i);
+    const pos=edge>0?edge:raw.indexOf(' ',Math.floor(raw.length/2));
+    if(pos<1)return say('Posicione o cursor no ponto em que deseja dividir o item.',true);
+    const left=raw.slice(0,pos).trim(),right=raw.slice(pos).replace(/^[,;\s]+(?:e\s+)?/i,'').trim();
+    if(!left||!right)return say('Escolha uma divisão entre duas palavras.',true);
+    clearTimeout(timer);S.request++;S.edited=true;S.generating=false;d.label=left;
+    S.draft.splice(i+1,0,{label:right[0].toLocaleUpperCase('pt-BR')+right.slice(1),done:false});
+    paint();app.querySelector('[data-idx="'+(i+1)+'"]')?.focus();return
+ }
+ if(cmd==='desk'){go(null);S.view='desk'}
+ if(cmd==='demos')S.includeDemo=!S.includeDemo;
+ if(cmd==='summary'){go(k);S.view='report'}
+ if(cmd==='account'){go(null);S.oldpass=S.newpass=S.repeat='';S.view='account'}
+ if(cmd==='profile'&&!local&&(i===0||i===1)){
+   resetDraft();go(null);S.profile=i;S.auth=true;S.meetings=S.profiles[i];S.draft=[];S.goal=S.speech='';S.includeDemo=false;S.filter='all'
+ }
+ if(cmd==='password'&&local){
+  if(!S.newpass||S.newpass!==S.repeat||S.newpass.length<12||!S.oldpass)return say('Confira a senha atual e a confirmação da nova senha.',true);
+  if(S.oldpass===S.newpass)return say('A nova senha precisa ser diferente da atual.',true);
+  await queue;if(frozen)return;
+  await bridge.req('password','POST',{current:S.oldpass,password:S.newpass});
+  signout();say('Senha alterada. Entre novamente.');paint();return
+ }
+ if(cmd==='filter')S.filter=k;
+ if(cmd==='task'){S.adding=true;S.task=S.person=S.due=''}
+ if(cmd==='stoptask')S.adding=false;
+ if(cmd==='savetask'&&m&&!m.end){
+  if(!S.task.trim())return say('Descreva a ação.',true);
+  (m.actions??=[]).push({task:S.task.trim(),person:S.person.trim(),due:S.due,done:false});S.adding=false;save()
+ }
+ if(cmd==='droptask'&&m&&!m.end){m.actions.splice(i,1);save()}
+ if(cmd==='todo'&&m?.actions?.[i]){m.actions[i].done=!m.actions[i].done;save()}
+ if(cmd==='flag'&&S.draft[i])S.draft[i].done=!S.draft[i].done;
+  if(cmd==='home'){if(S.mic||S.starting)return say('Pare a captura na sala antes de sair.',true);go(null)}
+  if(cmd==='go'){go(k);if(current()?.end)S.view='ata'}
+  if(cmd==='remove')S.remove=k;
+  if(cmd==='erase'&&S.remove===k){S.meetings=S.meetings.filter(x=>x.id!==k);S.remove=null;save()}
+  if(cmd==='back'){S.remove=null;S.finish=false;S.consent=false}
+  if(cmd==='clear'){S.clearing=true}
+ if(cmd==='clearok'){resetDraft()}
+ if(cmd==='keepdraft')S.clearing=S.replace=false;
+ if(cmd==='sample'){
+   if(S.goal.trim()||S.draft.length){say('Clique em Gerar agora para usar o texto que já escreveu.');return}
+   S.goal='Precisamos definir quanto teremos de verba para o lançamento do produto e justificar o valor explicando onde o dinheiro será aplicado.'
+ }
+ if(['addtask','drop','flag'].includes(cmd)){clearTimeout(timer);S.request++;S.edited=true;S.generating=false}
+ if(cmd==='addtask'&&S.draft.length<12){S.draft.push({label:'',done:false});paint();app.querySelector('[data-idx="'+(S.draft.length-1)+'"]')?.focus();return}
+ if(cmd==='drop'){S.draft.splice(i,1);if(!S.draft.length)S.edited=false}
+ if(cmd==='split'&&S.edited&&S.draft.length){S.replace=true;paint();return}
+ if(['split','replace','sample','auto'].includes(cmd)){
+   clearTimeout(timer);
+   if(!S.goal.trim())return say('Escreva primeiro o objetivo da reunião.',true);
+   const before=S.goal,seq=++S.request;
+   let topics=E.split(before),origin='Sugestões por regras de texto';
+   S.replace=false;
+   if(local){
+    S.generating=true;paint();
+    try{
+     const r=await bridge.req('agenda','POST',{text:before});
+     const list=Array.isArray(r.topics)?[...new Set(r.topics.map(E.clean).filter(Boolean))]:[];
+     if(list.length&&list.length<=12&&list.every(x=>x.length<=150)&&!(list.length===1&&(topics.length>1||list[0].toLowerCase()===E.clean(before).toLowerCase()))){
+      topics=list;origin='Ollama local'
+     }
+    }catch{}finally{if(seq===S.request)S.generating=false}
+   }
+   if(gone||S.request!==seq||S.goal!==before||S.view!=='home'||!S.auth)return;
+   S.draft=topics.map(label=>({label,done:false}));S.edited=false;S.suggested=before;S.origin=origin;
+   if(!topics.length)say('Acrescente detalhes sobre o que precisa ser tratado.',true);
+ }
+ if(cmd==='create'||cmd==='demo'){
+   if(cmd==='create'&&!S.goal.trim())return say('Escreva o que você quer discutir.',true);
+   if(cmd==='create'&&!S.edited&&S.suggested!==S.goal)return act('split');
+   const labels=S.draft.map(d=>E.clean(d.label));
+   if(cmd==='create'&&(!labels.length||labels.length>12||labels.some(l=>!l||l.length>150)||new Set(labels.map(l=>l.toLowerCase())).size!==labels.length))return say('Use de 1 a 12 assuntos diferentes, sem campos vazios.',true);
+   const x=cmd==='demo'?E.demo():E.make(E.titleFor(S.goal,labels),E.clean(S.goal),labels);
+   if(cmd==='create')S.draft.forEach((d,j)=>{if(d.done)x.items[j].stage='done'});
+   if(local&&S.meetings.length>=200)return say('Limite de 200 reuniões. Baixe suas atas e libere espaço antes de criar outra.',true);
+   S.meetings.unshift(x);S.filter='all';if(cmd==='create')resetDraft();go(x.id);save()
+ }
+ if(cmd==='editTitle'&&m){S.rename=m.title;S.renaming=true;paint();const el=app.querySelector('[data-in="rename"]');el?.focus();el?.select();return}
+ if(cmd==='cancelTitle')S.renaming=false;
+ if(cmd==='saveTitle'&&m&&S.renaming){
+    const label=E.clean(S.rename);
+    if(!label||label.length>100)return say('Digite um título de até 100 caracteres.',true);
+    m.title=label;S.renaming=false;save();say('Título atualizado.')
+ }
+  if(m){
+   if(['room','report','log'].includes(cmd)){S.segment='';S.topic=null;S.fixId=null;S.view=cmd;S.finish=false;S.open=-1}
+   if(cmd==='minute')S.minute=!S.minute;
+   if(!m.end){
+    if(['keep','talk','use','unset'].includes(cmd)){E.resolve(m,k,cmd);save();say('Revisão registrada. Confira a ata.')}
+    if(cmd==='next'){const e=E.step(m);say(e?.kind==='blocked'?'Correção mantida. A fala está no histórico.':e?.kind==='decision'?'Decisão registrada automaticamente. Você pode desfazer.':'Fala registrada.');save()}
+    if(cmd==='send'){S.guard=null;
+     if(!S.speech.trim())return say('Digite uma fala para registrar.',true);
+     const t=S.speech;S.speech='';return enter(m,S.who,t,'Texto')
+    }
+    if(cmd==='write'){S.open=i;S.answer=''}
+    if(cmd==='close')S.open=-1;
+    if(['done','pending','dispute','resume','confirm','reopen'].includes(cmd)){
+     if(cmd==='confirm'&&!S.answer.trim())return say('Descreva a decisão.',true);
+     E.change(m,i,cmd,S.answer);S.open=-1;S.answer='';save();
+     say(m.items[i].label+' · '+(cmd==='resume'?'Automação ativa. Aguardando novas falas.':cmd==='reopen'?'Decisão desfeita. Discussão preservada. Automação pausada.':'Correção registrada. Automação pausada neste item.'))
+    }
+    if(['extra','later','detour','note'].includes(cmd)){const e=m.entries.find(e=>e.id===k);if(e&&['extra','later','detour','other','note','review'].includes(e.kind)&&!e.conflict){e.kind=cmd;S.segment='';save()}}
+    if(cmd==='finish'){if(S.mic||S.starting)return say('Pare a captura na sala antes de encerrar.',true);S.finish=true}
+    if(cmd==='end'){
+     if(m.items.some((a,i)=>E.conflicts(m,i).length)){S.view='report';S.finish=false;paint();return say('Escolha a versão válida ou deixe o assunto em aberto antes de encerrar.',true)}
+     if(pending||S.starting)return say('Aguarde o término do processamento antes de encerrar.',true);
+     halt();m.end=Date.now();S.view='report';S.finish=false;save()
+    }
+    if(cmd==='capture'||cmd==='micOnly'){
+      if(S.starting||S.draining)return;
+      if(S.mic)return drain(m);
+      S.finish=false;S.voiceMessage='';S.onlyMic=cmd==='micOnly';S.consent=false;S.audioInfo='Aguardando áudio…'
+    }
+    if(cmd==='audio'&&(local||S.prepared)&&!S.starting&&!S.mic&&!S.draining&&!m.demo&&m.timeline!=='import')return begin(m)
+   }
+  }
+  paint(action);if(['keep','talk','use','unset'].includes(cmd)&&S.view==='report')jumpReview()
+ }
+ function clicked(e){const b=e.target.closest('button[data-action]');if(b&&app.contains(b))act(b.dataset.action).catch(err=>{if(local&&S.auth&&err.status===401){lockAccount();return}say(err.message||'Não foi possível concluir.',true);if(S.auth){S.oldpass=S.newpass=S.repeat='';paint()}})}
+function input(e){
+ const t=e.target,k=t.dataset.in;
+ if(t.dataset.idx!=null){clearTimeout(timer);const d=S.draft[Number(t.dataset.idx)];if(d){d.label=t.value;S.edited=true;S.request++;if(S.generating){S.generating=false;paint()}}return}
+ if(['search','speaker','linkTopic','transcript','answer','goal','rename','speech','who','pass','email','oldpass','newpass','repeat','task','person','due'].includes(k))S[k]=t.value;
+ if(k==='goal'&&!e.isComposing)schedule()
+ if(k==='transcript'&&S.previewRows){S.previewRows=null;paint()}
+}
+function signout(){session++;dirty=false;frozen=false;baseline.clear();S.toText=null;S.saveError='';S.discard=S.conflict=false;S.byPerson=S.until=S.actionFilter='';S.profiles=local?[[],[]]:S.profiles;resetDraft();
+ go(null);S.auth=false;S.meetings=[];S.register=false;S.draft=[];S.request++;S.filter='all';S.includeDemo=false;
+ S.pass=S.oldpass=S.newpass=S.email=S.storage=S.goal=S.repeat=S.task=S.person=S.due='';
+}
+function toggled(e){
+ const d=e.target.dataset;
+ if(['byPerson','until'].includes(d.in)){S[d.in]=e.target.value;paint();return}
+ if(d.in==='byVoice'){S.byVoice=e.target.value;S.fixId=null;paint();return}
+ if(d.in==='linkTopic'){S.linkTopic=e.target.value;return}
+ if(d.pick!=null){const id=Number(d.pick);S.picks=S.picks.filter(x=>x!==id);if(e.target.checked)S.picks.push(id);return}
+ if(d.flag!=null)act('flag:'+d.flag)
+ if(d.todo!=null)act('todo:'+d.todo)
+ if(d.mark!=null)act((e.target.checked?'done:':'dispute:')+d.mark);
+}
+ app.addEventListener('change',toggled);
+ app.addEventListener('input',input);app.addEventListener('click',clicked);
+ function beforeExit(e){if((local||S.standalone)&&(dirty||pending||S.mic||S.starting||S.draining)){e.preventDefault();e.returnValue=''}}
+ if(local||S.standalone)window.addEventListener('beforeunload',beforeExit);
+ window.addEventListener('pagehide',halt);
+ if(S.standalone){try{accept(JSON.parse(localStorage.getItem('pauta.07')||'null'))}catch{status('Somente nesta sessão')}S.auth=true;S.meetings=S.profiles[0];go(null)}
+ else if(!local){accept(window.openai?.widgetState);window.addEventListener('openai:set_globals',onState)}
+ else loadAccount().catch(e=>{if(!gone&&e.status!==401)say(e.message,true)});
+ paint();
+ return ()=>{gone=true;clearTimeout(timer);halt();app.removeEventListener('change',toggled);app.removeEventListener('input',input);app.removeEventListener('click',clicked);window.removeEventListener('openai:set_globals',onState);window.removeEventListener('pagehide',halt);if(local||S.standalone)window.removeEventListener('beforeunload',beforeExit)}
+}
+function createCapture(navigator,AudioContext,MediaStream,AudioWorkletNode,Blob,moduleURL='/pauta-worklet.js'){
+function wav(samples){
+ const buffer=new ArrayBuffer(44+2*samples.length),v=new DataView(buffer);
+ function write(pos,s){for(let i=0;i<s.length;i++)v.setUint8(pos+i,s.charCodeAt(i))}
+ write(0,'RIFF');v.setUint32(4,buffer.byteLength-8,true);write(8,'WAVEfmt ');v.setUint32(16,16,true);
+ v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);write(36,'data');v.setUint32(40,samples.length*2,true);
+ samples.forEach((n,i)=>v.setInt16(44+2*i,Math.max(-1,Math.min(1,n))*32767,true));
+ return new Blob([buffer],{type:'audio/wav'})
+}
+async function capture(send,fail,levels,onlyMic=false,meter=()=>{}){
+ const streams=[],nodes=[],level=['—','—'],ticks=new Map(),acks=[];
+ let ctx,closed=false,queued=0,queue=Promise.resolve(),finishing,warning='';
+ function cleanup(){
+   closed=true;
+   for(const n of nodes){n.port.onmessage=null;n.disconnect()}
+   for(const s of streams)for(const t of s.getTracks()){t.onended=null;t.stop()}
+   if(ctx)ctx.close().catch(()=>{})
+ }
+ function close(){
+   if(finishing)return finishing;
+   finishing=(async()=>{
+     const flushed=nodes.map((node,i)=>new Promise(resolve=>{acks[i]=resolve;node.port.postMessage('finish')}));
+     for(const s of streams)for(const t of s.getTracks()){t.onended=null;t.stop()}
+     let timeout;
+     await Promise.race([Promise.all(flushed),new Promise(r=>{timeout=setTimeout(()=>{warning=warning||'O último trecho pode estar incompleto.';r()},1200)})]);
+     clearTimeout(timeout);cleanup();await queue;return warning
+   })();
+   return finishing
+ }
+ function interrupt(reason){
+   if(warning)return;warning=reason;
+   if(!finishing){close();fail(reason)}
+ }
+ try{
+  if(!onlyMic){
+  const tab=await navigator.mediaDevices.getDisplayMedia({audio:{suppressLocalAudioPlayback:false},video:true,preferCurrentTab:false,selfBrowserSurface:'exclude',systemAudio:'exclude'});
+  streams.push(tab);
+  const surface=tab.getVideoTracks()[0]?.getSettings().displaySurface;
+  if(surface!=='browser')throw Error('Selecione só a aba do Google Meet.');
+  if(!tab.getAudioTracks().length)throw Error('Sem áudio da chamada. Escolha a aba do Meet com a opção de compartilhar áudio.');
+  for(const v of tab.getVideoTracks())v.stop();
+  }
+  const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});streams.push(mic);
+  ctx=new AudioContext({sampleRate:16000});await ctx.resume();
+  if(ctx.sampleRate!==16000)throw Error('Taxa de áudio incompatível.');
+  await ctx.audioWorklet.addModule(moduleURL);
+  for(const [idx,stream] of streams.entries()){
+    const track=stream.getAudioTracks()[0];
+    if(track.readyState!=='live')throw Error('Perda da fonte de áudio. Tente compartilhar a aba novamente.');
+    track.onended=()=>{if(!closed){interrupt('Uma das fontes foi desconectada.')}};
+    const from=ctx.createMediaStreamSource(new MediaStream([track])),node=new AudioWorkletNode(ctx,'pauta-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCount:1,channelCountMode:'explicit'});
+    node.onprocessorerror=()=>{if(!closed)interrupt('Falha no processamento do áudio. Inicie a captura novamente.')};nodes.push(node);from.connect(node);node.connect(ctx.destination);
+    node.port.onmessage=({data:msg})=>{
+     if(closed)return;
+     const who=idx||onlyMic?'Meu microfone':'Meet';
+     if(msg.end){acks[idx]?.();return}
+     if(msg.tick!=null){
+       const frame=ticks.get(msg.tick)||{};
+       frame[who]=track.muted?null:msg.hot;ticks.set(msg.tick,frame);
+       if(Object.keys(frame).length===streams.length){meter(frame);ticks.delete(msg.tick)}
+       if(ticks.size>200)ticks.delete(ticks.keys().next().value);
+       if(msg.tick%4===0){
+         level[idx]=track.muted?'fonte muda':msg.hot?'com som':'baixo';
+         levels(onlyMic?'Microfone: '+level[0]:'Meet: '+level[0]+' · Microfone: '+level[1])
+       }
+       return
+     }
+     if(!msg.data?.length)return;
+     if(queued>=8){interrupt('Fila de áudio cheia. Há trechos sem transcrição.');return}
+     queued++;
+     const at=Date.now();
+     queue=queue.then(()=>send(who,wav(msg.data),msg.more,at)).catch(()=>interrupt('Falha ao transcrever. Confira as lacunas.')).finally(()=>queued--)
+    }
+  }
+  ctx.onstatechange=()=>{if(!closed&&!finishing&&ctx.state!=='running')interrupt('Processamento do áudio interrompido pelo dispositivo.')}
+  return close
+ }catch(e){cleanup();if(e.name==='NotAllowedError')throw Error('Captura não autorizada. Você pode continuar digitando as falas.');throw e}
+}
+capture.silent=()=>wav(new Float32Array(16000))
+return capture
+}
+
+function makeWorkerVoice(capture,worklet,source){
+ let worker,request,ready=false
+ function reset(message){
+   ready=false;worker?.terminate();worker=null
+   const p=request;request=null
+   if(p){clearTimeout(p.timer);p.reject(Error(message))}
+ }
+ function run(data,progress){
+  return new Promise((resolve,reject)=>{
+    if(request)return reject(Error('Há outro trecho em processamento.'))
+    const loading=data.type==='prepare'
+    const error=loading?'Não foi possível carregar o Whisper. Verifique a internet e o acesso a jsDelivr e Hugging Face. Tente de novo no Chrome.':'O Whisper não conseguiu transcrever este trecho.'
+    if(!loading&&!ready)return reject(Error(error))
+    request={resolve,reject,timer:setTimeout(()=>reset(error),loading?240000:60000)}
+    try{
+      if(!worker){
+        const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
+        try{worker=new Worker(url,{type:'module'})}finally{URL.revokeObjectURL(url)}
+      }
+      worker.onerror=()=>reset(error)
+      worker.onmessage=({data:r})=>{
+        if(r.type==='progress'){progress?.(r.mb);return}
+        if(r.type==='error'){reset(error);return}
+        if(!request)return
+        if(r.type==='ready')ready=true
+        clearTimeout(request.timer);request=null;resolve(r)
+      }
+      worker.postMessage(data,data.samples?[data.samples.buffer]:[])
+    }catch{reset(error)}
+  })
+ }
+ return {
+   get ready(){return ready},
+   prepare:progress=>ready?Promise.resolve():run({type:'prepare'},progress),
+   cancel:()=>reset('Preparação cancelada.'),
+   async capture(...args){
+    if(!ready)throw Error('Prepare o Whisper antes de começar.')
+    const url=URL.createObjectURL(new Blob([worklet],{type:'text/javascript'}))
+    try{return await capture(navigator,window.AudioContext,window.MediaStream,window.AudioWorkletNode,Blob,url)(...args)}
+    finally{URL.revokeObjectURL(url)}
+   },
+   async req(path,method,wav){
+     if(path!=='audio')throw Error('Operação não disponível nesta prévia.')
+     const pcm=new Int16Array(await wav.arrayBuffer(),44)
+     const samples=Float32Array.from(pcm,x=>x/32768)
+     return run({type:'transcribe',samples})
+   }
+ }
+}
+const transport=makeWorkerVoice(createCapture,"class PautaCapture extends AudioWorkletProcessor {\n constructor(){\n   super();this.buf=new Float32Array(128000);this.i=0;this.tick=0;this.power=0;this.quiet=0;this.started=false;this.stopped=false;\n   this.port.onmessage=e=>{if(e.data==='finish'&&!this.stopped){this.stopped=true;this.emit(false);this.port.postMessage({end:true})}}\n }\n emit(more){\n   if(this.started){\n     const data=this.buf.slice(0,this.i);this.port.postMessage({data,more},[data.buffer])\n   }\n   this.i=0;this.started=more;this.quiet=0\n }\n process(inputs,outputs){\n   outputs[0][0].fill(0);if(this.stopped)return false;\n   const line=inputs[0]?.[0];if(!line)return true;\n   for(const x of line){\n    this.buf[this.i++]=x;this.power+=x*x;\n    if(this.i%1600!==0)continue;\n    const hot=this.power/1600>0.000016;\n    this.port.postMessage({tick:this.tick++,hot});this.power=0;\n    if(hot){this.started=true;this.quiet=0}else this.quiet++;\n    if(!this.started&&this.i>=4800){this.buf.copyWithin(0,1600,4800);this.i=3200}\n    else if(this.started&&this.quiet>=6)this.emit(false);\n    else if(this.i===this.buf.length)this.emit(true)\n   }\n   return true\n }\n}\nregisterProcessor('pauta-capture',PautaCapture);","(function runWhisper(){\n let model\n self.onmessage=async({data})=>{\n try{\n   if(data.type==='prepare'){\n     const base='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/'\n     const {pipeline,env}=await import(base+'transformers.min.js')\n     env.allowLocalModels=false\n     env.backends.onnx.wasm.numThreads=1\n     env.backends.onnx.wasm.proxy=false\n     env.backends.onnx.wasm.wasmPaths=base\n     try{if(!self.caches||self.location.origin==='null')env.useBrowserCache=false}catch{env.useBrowserCache=false}\n     const files=new Map()\n     model=await pipeline('automatic-speech-recognition','onnx-community/whisper-base',{\n       device:'wasm',dtype:{encoder_model:'fp32',decoder_model_merged:'q8'},\n       progress_callback:p=>{\n         if(p.status==='progress'&&p.loaded){\n           files.set(p.file,p.loaded)\n           const mb=Math.floor([...files.values()].reduce((n,x)=>n+x,0)/1000000)\n           self.postMessage({type:'progress',mb})\n         }\n       }\n     })\n     self.postMessage({type:'ready'});return\n   }\n   const result=await model(data.samples,{language:'portuguese',task:'transcribe',do_sample:false,return_timestamps:false})\n   self.postMessage({type:'text',text:String(result.text||'').trim()})\n }catch{self.postMessage({type:'error'})}\n }\n})()");
+mount(document.getElementById('pauta01'),transport,engine(),renderParts);
+})();
+</script></body></html>
