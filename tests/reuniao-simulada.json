@@ -1,0 +1,29 @@
+{
+  "topics": [
+    "Definir o orçamento total do lançamento",
+    "Distribuir a verba entre produção e divulgação",
+    "Escolher a data do lançamento",
+    "Nomear o responsável pela coordenação do lançamento",
+    "Escolher o canal de vendas"
+  ],
+  "turns": [
+    {"who":"Lia","text":"Bom dia! Vou deixar a data do lançamento e o canal de vendas para o fim da reunião.","done":[],"decisions":[]},
+    {"who":"Bruno","text":"Antes de começar, alguém sabe se o elevador já voltou a funcionar?","done":[],"decisions":[]},
+    {"who":"Caio","text":"Voltou sim. Lia, podemos começar pelo orçamento?","done":[],"decisions":[]},
+    {"who":"Lia","text":"O financeiro sugeriu um teto de trinta mil reais para o lançamento. Acho apertado com os custos de edição.","done":[0],"decisions":[]},
+    {"who":"Bruno","text":"Não aprovamos esse valor ainda. Pedi um desconto ao estúdio e estou esperando a resposta.","done":[0],"decisions":[]},
+    {"who":"Caio","text":"Se o desconto sair, dá para reservar dez mil para a produção e deixar vinte mil para a divulgação.","done":[0,1],"decisions":[]},
+    {"who":"Lia","text":"Acabou de chegar a confirmação do estúdio. Aprovamos o orçamento total de trinta mil reais para o lançamento.","done":[0,1],"decisions":[0]},
+    {"who":"Bruno","text":"E a divisão da verba que o Caio propôs, fica como está?","done":[0,1],"decisions":[0]},
+    {"who":"Lia","text":"Fechado, ficam dez mil para produção e vinte mil para divulgação.","done":[0,1],"decisions":[0,1]},
+    {"who":"Caio","text":"A gente fala do canal de vendas daqui a pouco. Ainda não abri o relatório.","done":[0,1],"decisions":[0,1]},
+    {"who":"Bruno","text":"Para a estreia, dia 12 de março é cedo demais. A revisão do vídeo só termina no dia 14.","done":[0,1,2],"decisions":[0,1]},
+    {"who":"Lia","text":"E se a gente passar para o dia 18?","done":[0,1,2],"decisions":[0,1]},
+    {"who":"Caio","text":"Por mim pode ser, mas ainda depende da liberação do jurídico.","done":[0,1,2],"decisions":[0,1]},
+    {"who":"Bruno","text":"Acabei de falar com o jurídico, está liberado. Confirmamos o lançamento para 18 de março.","done":[0,1,2],"decisions":[0,1,2]},
+    {"who":"Lia","text":"Para coordenar esse lançamento eu sugiro o Bruno, que já está em contato com o estúdio.","done":[0,1,2,3],"decisions":[0,1,2]},
+    {"who":"Bruno","text":"Posso ajudar, mas não vou assumir a coordenação sem verificar minha agenda.","done":[0,1,2,3],"decisions":[0,1,2]},
+    {"who":"Caio","text":"Meu microfone cortou, vocês estão me ouvindo agora?","done":[0,1,2,3],"decisions":[0,1,2]},
+    {"who":"Lia","text":"Sim. Vamos encerrar por aqui. O canal de vendas fica para a próxima reunião.","done":[0,1,2,3],"decisions":[0,1,2]}
+  ]
+}

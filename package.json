@@ -1,6 +1,6 @@
 {
   "name": "pauta-local",
-  "version": "0.8.2",
+  "version": "0.9.2",
   "private": true,
   "engines": {
     "node": ">=24"
@@ -9,7 +9,9 @@
     "dev": "next dev --hostname 127.0.0.1 --port 4317",
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 4317",
-    "test": "node --test tests/agenda.test.mjs tests/fluxos.test.mjs tests/voz.test.mjs",
+    "test": "node scripts/montar-painel.mjs --check && node --test tests/checklist.test.mjs tests/agenda.test.mjs tests/benchmark-gemini.test.mjs tests/fluxos.test.mjs tests/voz.test.mjs && node tests/replay-original.mjs",
+    "demo": "node tests/replay-original.mjs --demo",
+    "painel": "node scripts/montar-painel.mjs",
     "typecheck": "tsc --noEmit",
     "test:api": "node --test tests/plataforma.test.mjs",
     "db:up": "docker compose up -d --wait",

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reunião Fácil · Demonstração interativa</title>
+<meta name="description" content="Acompanhe uma reunião simulada em português. Veja o checklist se atualizar e confira as decisões na ata, sem login ou microfone.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171717;font:16px/1.48 system-ui,sans-serif;background:#fff}
+main,header{max-width:1160px;margin:auto;padding:0 36px}header,nav,.row,.controls,.info{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}header{height:84px;border-bottom:1px solid #ddd;font-size:20px;letter-spacing:-.7px}
+.wave{display:inline-flex;height:32px;align-items:center;gap:3px;margin-right:9px;vertical-align:middle}.wave i{width:3px;height:11px;background:currentColor;border-radius:2px}.wave i:nth-child(even){height:20px}.wave i:nth-child(3){height:29px}
+small,time,.info,footer{font-size:14px;color:#606060;letter-spacing:0}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.055em;line-height:1.12;margin:36px 0 12px}
+.info{flex-wrap:wrap;margin-bottom:28px}nav{gap:18px}button,input{font:inherit;accent-color:#171717;cursor:pointer}
+button{border:1px solid #ccc;border-radius:9px;background:#fff;color:inherit;padding:10px 15px;font-size:14px;font-weight:600}
+button:hover{background:#eee}button:focus-visible,input:focus-visible{outline:3px double #222;outline-offset:2px}
+button.primary{background:#181818;color:white;border-color:#181818;min-width:112px}
+button:disabled{opacity:.45;cursor:default}nav button{border:0;border-radius:0;color:#686868;border-bottom:3px solid transparent;padding:10px 2px}
+nav button[aria-pressed=true]{border-color:#111;color:#111}
+.controls{background:#f5f5f5;border-radius:14px;padding:15px 18px;margin:0 0 26px;flex-wrap:wrap}
+input{min-width:90px;flex:1}time{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}h2{font-size:21px;letter-spacing:-.6px;margin:0}
+.row{padding:0 0 15px;border-bottom:1px solid #ccc}
+.topic{display:flex;text-align:left;gap:14px;border:0;width:100%;padding:15px 0;border-radius:0;border-bottom:1px solid #eee;font-size:16px;line-height:1.35}
+.check{font-size:14px;display:grid;place-items:center;height:21px;width:21px;border:1px solid #999;flex:none;border-radius:6px;margin-top:1px}
+.done{background:#161616;color:#fff;border-color:#161616}.topic small{display:block;margin-top:5px;font-weight:400}
+blockquote{margin:12px 0 0;padding:17px 19px;background:#f5f5f5;border-radius:12px}blockquote:first-child{background:#191919;color:white}
+blockquote:first-child time{color:#ccc}blockquote time{float:right}p{margin:6px 0 0}footer{padding:22px 0 30px;border-top:1px solid #ddd;margin-top:26px}
+[hidden]{display:none!important}article{padding:15px 0;border-bottom:1px solid #ddd}article p{color:#555}
+@media(max-width:750px){header,main{padding:0 18px}.grid{grid-template-columns:1fr;gap:24px}header{font-size:17px;height:70px}nav{gap:10px}.controls{gap:8px;padding:12px}.controls input{order:4;flex-basis:100%}.controls time{font-size:12px}.controls button{padding:9px 10px}button.primary{min-width:88px}.info{gap:6px}h1{margin-top:24px}.topic{font-size:15px}}
+</style></head>
+<body><header><b><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Reunião Fácil</b>
+<nav><button id="sala" aria-pressed="true">Reunião</button><button id="ata" aria-pressed="false">Ata final</button></nav></header>
+<main><h1>Lançamento do produto</h1>
+<div class="info">Demonstração interativa · 3 participantes · 18 falas simuladas</div>
+<section id="player"><div class="controls"><button class="primary" id="play">▶ Reproduzir</button>
+<button id="prev" aria-label="Fala anterior">←</button><button id="next" aria-label="Próxima fala">→</button>
+<input id="step" type="range" min="0" max="18" value="14" aria-label="Posição na reunião"><time id="clock"></time>
+<button id="reset">Reiniciar</button></div>
+<div class="grid"><section><div class="row"><h2>Pauta</h2><small id="count" aria-live="polite"></small></div><div id="items"></div>
+<p><small>Clique em um tópico discutido para ver a primeira fala vinculada.</small></p></section>
+<section><div class="row"><h2>Transcrição</h2><small id="position"></small></div><div id="speech" aria-live="polite"></div></section></div></section>
+<section id="minutes" hidden></section>
+<footer>Reprodução de um teste do checklist com respostas simuladas da IA. Funciona offline, sem login, microfone ou chamadas externas. <a style="color:inherit" href="https://github.com/guilhermebrandao1108-cell/Reuniao-Facil" target="_blank" rel="noopener noreferrer">Ver código no GitHub ↗</a></footer></main>
+<script>
+const {topics,turns,frames}={"topics":["Definir o orçamento total do lançamento","Distribuir a verba entre produção e divulgação","Escolher a data do lançamento","Nomear o responsável pela coordenação do lançamento","Escolher o canal de vendas"],"turns":[{"who":"Lia","text":"Bom dia! Vou deixar a data do lançamento e o canal de vendas para o fim da reunião."},{"who":"Bruno","text":"Antes de começar, alguém sabe se o elevador já voltou a funcionar?"},{"who":"Caio","text":"Voltou sim. Lia, podemos começar pelo orçamento?"},{"who":"Lia","text":"O financeiro sugeriu um teto de trinta mil reais para o lançamento. Acho apertado com os custos de edição."},{"who":"Bruno","text":"Não aprovamos esse valor ainda. Pedi um desconto ao estúdio e estou esperando a resposta."},{"who":"Caio","text":"Se o desconto sair, dá para reservar dez mil para a produção e deixar vinte mil para a divulgação."},{"who":"Lia","text":"Acabou de chegar a confirmação do estúdio. Aprovamos o orçamento total de trinta mil reais para o lançamento."},{"who":"Bruno","text":"E a divisão da verba que o Caio propôs, fica como está?"},{"who":"Lia","text":"Fechado, ficam dez mil para produção e vinte mil para divulgação."},{"who":"Caio","text":"A gente fala do canal de vendas daqui a pouco. Ainda não abri o relatório."},{"who":"Bruno","text":"Para a estreia, dia 12 de março é cedo demais. A revisão do vídeo só termina no dia 14."},{"who":"Lia","text":"E se a gente passar para o dia 18?"},{"who":"Caio","text":"Por mim pode ser, mas ainda depende da liberação do jurídico."},{"who":"Bruno","text":"Acabei de falar com o jurídico, está liberado. Confirmamos o lançamento para 18 de março."},{"who":"Lia","text":"Para coordenar esse lançamento eu sugiro o Bruno, que já está em contato com o estúdio."},{"who":"Bruno","text":"Posso ajudar, mas não vou assumir a coordenação sem verificar minha agenda."},{"who":"Caio","text":"Meu microfone cortou, vocês estão me ouvindo agora?"},{"who":"Lia","text":"Sim. Vamos encerrar por aqui. O canal de vendas fica para a próxima reunião."}],"frames":[[{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"discutido","confianca":0.95,"evidencias":[3]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"discutido","confianca":0.95,"evidencias":[3,4]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"discutido","confianca":0.95,"evidencias":[3,4]},{"estado":"condicional","confianca":0.95,"evidencias":[5]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"condicional","confianca":0.95,"evidencias":[5]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"discutido","confianca":0.95,"evidencias":[5,7]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"discutido","confianca":0.95,"evidencias":[10]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"discutido","confianca":0.95,"evidencias":[10,11]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"condicional","confianca":0.95,"evidencias":[10,11,12]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"aprovado","confianca":0.95,"evidencias":[10,11,12,13]},{"estado":"pendente","evidencias":[]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"aprovado","confianca":0.95,"evidencias":[10,11,12,13]},{"estado":"discutido","confianca":0.95,"evidencias":[14]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"aprovado","confianca":0.95,"evidencias":[10,11,12,13]},{"estado":"discutido","confianca":0.95,"evidencias":[14,15]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"aprovado","confianca":0.95,"evidencias":[10,11,12,13]},{"estado":"discutido","confianca":0.95,"evidencias":[14,15]},{"estado":"pendente","evidencias":[]}],[{"estado":"aprovado","confianca":0.95,"evidencias":[3,4,6]},{"estado":"aprovado","confianca":0.95,"evidencias":[5,7,8]},{"estado":"aprovado","confianca":0.95,"evidencias":[10,11,12,13]},{"estado":"discutido","confianca":0.95,"evidencias":[14,15]},{"estado":"pendente","evidencias":[]}]]}
+const el=id=>document.getElementById(id)
+const stamp=i=>[Math.floor(i*8/60),i*8%60].map(x=>String(x).padStart(2,'0')).join(':')
+const make=(tag,text,cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+const labels={aprovado:'Aprovado',discutido:'Discutido, sem decisão',condicional:'Condicional',pendente:'Pendente',revisao:'Revisar',conflito:'Conflito',cancelado:'Cancelado'}
+let n=14,timer
+function pause(){clearInterval(timer);timer=null;el('play').textContent=n===turns.length?'▶ Rever':'▶ Reproduzir'}
+function render(){
+ const state=frames[n-1]||topics.map(()=>({estado:'pendente',evidencias:[]}))
+ el('step').value=n;el('clock').textContent=stamp(Math.max(0,n-1))+' / '+stamp(turns.length-1)
+ el('prev').disabled=!n;el('next').disabled=n===turns.length
+ el('count').textContent=state.filter(x=>!['pendente','revisao'].includes(x.estado)).length+' de '+topics.length+' discutidos'
+ el('position').textContent='Fala '+n+' de '+turns.length
+ el('items').replaceChildren();el('speech').replaceChildren()
+ state.forEach(({estado,evidencias},i)=>{
+  const b=make('button','','topic'),title=make('span',topics[i]),ok=!['pendente','revisao'].includes(estado)
+  title.append(make('small',labels[estado]+(evidencias.length?' · '+stamp(evidencias.at(-1)):'')))
+  b.append(make('span',ok?'✓':'','check'+(ok?' done':'')),title)
+  if(evidencias.length)b.onclick=()=>go(evidencias[0]+1)
+  else b.disabled=true
+  el('items').append(b)
+ })
+ if(!n)el('speech').append(make('p','Pressione Reproduzir para acompanhar a reunião.'))
+ for(let i=n-1;i>=Math.max(0,n-3);i--){
+  const q=make('blockquote','');q.append(make('time',stamp(i)),make('b',turns[i].who),make('p',turns[i].text));el('speech').append(q)
+ }
+ if(!timer||n===turns.length)pause()
+}
+function go(i){pause();n=i;render()}
+el('step').oninput=e=>go(+e.target.value)
+el('prev').onclick=()=>go(n-1);el('next').onclick=()=>go(n+1);el('reset').onclick=()=>go(0)
+el('play').onclick=()=>{
+ if(timer)return pause()
+ if(n===turns.length)n=0
+ el('play').textContent='Ⅱ Pausar';timer=setInterval(()=>{n++;render()},3400);n++;render()
+}
+function show(minutes){pause();el('player').hidden=minutes;el('minutes').hidden=!minutes;el('ata').setAttribute('aria-pressed',minutes);el('sala').setAttribute('aria-pressed',!minutes)}
+el('sala').onclick=()=>show(false);el('ata').onclick=()=>show(true)
+const summary=frames.at(-1)
+el('minutes').append(make('h2','Ata · '+summary.filter(x=>x.estado==='aprovado').length+' decisões confirmadas'))
+summary.forEach(({estado,evidencias},i)=>{
+ const a=make('article','');a.append(make('b',topics[i]+' · '+labels[estado]))
+ if(!evidencias.length)a.append(make('p','Retomar na próxima reunião.'))
+ for(const id of evidencias){const f=turns[id],p=make('p',''),b=make('button',stamp(id));b.onclick=()=>{show(false);go(id+1)};p.append(b,' '+f.who+' — '+f.text);a.append(p)}
+ el('minutes').append(a)
+})
+render()
+</script></body></html>

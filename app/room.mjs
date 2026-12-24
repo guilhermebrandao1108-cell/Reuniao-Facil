@@ -8,6 +8,7 @@ function icon(key){
  const paths={
   home:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
   desk:'M3 3h7v9H3zM14 3h7v5h-7zM3 16h7v5H3zM14 12h7v9h-7z',
+  arrow:'M4 12h16m-7-7 7 7-7 7',
   plus:'M5 12h14M12 5v14',
   log:'M4 5h16v12H9l-5 4zM8 9h8m-8 4h5',
   room:'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',
@@ -22,9 +23,15 @@ function icon(key){
  return `<svg class="pi" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]||paths.check}"/></svg>`
 }
 function wave(){
- return `<svg class="pwave" viewBox="0 0 560 160" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:28},(_,i)=>{
- const t=i/27;return `<path fill="none" stroke="currentColor" stroke-opacity="${.17+.45*t}" stroke-width="1.3" d="M0 ${92+i*.52} C 100 120 148 ${10+120*t} 208 ${85+36*t} S 306 ${170-230*t} 377 ${77-35*t} S 470 ${200-235*t} 580 ${45+71*t}"/>`
- }).join('')}</svg>`
+ // Unequal peaks keep the motif legible even at the narrowest desktop width.
+ const peaks=[[.12,.045,.28],[.26,.052,.56],[.42,.07,1],[.54,.027,.4],[.63,.045,.73],[.78,.05,.35],[.87,.025,.18]]
+ const lines=Array.from({length:87},(_,i)=>{
+   const t=i/86
+   const envelope=peaks.reduce((a,[center,width,height])=>a+height*Math.exp(-(((t-center)/width)**2)),0)
+   const y=(1+envelope*(21+16*Math.abs(Math.cos(31*t))+6*Math.sin(i*7.5))).toFixed(1)
+   return `M${2+i*4} -${y}V${y}`
+ })
+ return `<svg class="pwave" aria-hidden="true" viewBox="0 -46 348 92"><path d="${lines.join('')}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg>`
 }
 function bar(){
  const item=(act,txt,key,active=false)=>btn(act,icon(key)+'<span>'+txt+'</span>','railitem',active?'aria-current="page"':'')
@@ -43,8 +50,8 @@ function bar(){
  ${local?item('account','Minha conta','help',S.view==='account'):''}
  <div class="identity"><span class="avatar">${esc((who||'P')[0].toUpperCase())}</span><div class="usercopy"><b>${esc(who)}</b><span>${local?'Conta local':'Perfil de teste'}</span></div>${btn('logout',icon('exit'),'ghost leave',`aria-label="${local?'Sair':'Trocar perfil'}" title="${local?'Sair':'Trocar perfil'}"`)}</div>
  </div></nav>`:''
- const crumb=!S.auth?'Acesso':m?'Reunião':S.view==='desk'?'Painel geral':S.view==='account'?'Minha conta':'Minhas reuniões'
- return `<div class="shell ${S.auth?'':'signedout'}">${nav}<div class="surface"><header class="top"><div class="trail">${brand}${S.auth?`<span class="where">${m?btn(S.originView==='desk'?'desk':'home',S.originView==='desk'?'Painel geral':'Minhas reuniões','ghost compact'):icon(S.view==='desk'?'desk':'home')} <span class="sep">/</span> ${crumb}</span>`:''}</div>
+ const crumb=!S.auth?'Acesso':m?'Reunião':S.view==='desk'?'Painel geral':S.view==='account'?'Minha conta':new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})
+ return `<div class="shell ${S.auth?'':'signedout'}">${nav}<div class="surface"><header class="top"><div class="trail">${brand}${S.auth?`<span class="where">${m?btn(S.originView==='desk'?'desk':'home',S.originView==='desk'?'Painel geral':'Minhas reuniões','ghost compact'):icon(S.view==='desk'?'desk':'home')} <span class="sep">/</span> ${crumb.charAt(0).toUpperCase()+crumb.slice(1)}</span>`:''}</div>
  <div class="actions">${S.auth?btn('navmenu',icon('desk')+' Menu','mobileMenu',`aria-expanded="${!!S.menu}"`):''}${!local?badge('Demonstração','subtle'):''}</div></header>
  ${S.auth&&S.menu?`<nav class="quick" aria-label="Menu">${item('home','Reuniões','home')}${item('desk','Painel geral','desk')}${item('dashboardSample','Painel de exemplo','report')}${item('demo','Simular reunião','play')}${local?item('account','Minha conta','help'):''}${item('logout',local?'Sair':'Trocar perfil','exit')}</nav>`:''}`
 }
@@ -236,7 +243,7 @@ function actionList(actions){
  const source=(mic,title)=>btn(busy?'voiceLabel':mic?'micOnly':'capture',title,'audioOption',`aria-pressed="${only===mic}" ${busy||S.preparing||(!mic&&S.noTab)?'disabled':''}`)
  const start=busy?'':S.preparing?btn('cancelPrep','Cancelar','ghost'):S.unsupported?'':!ready?btn('prepareVoice','Preparar transcrição','main'):btn('audio',only?'Iniciar microfone':'Tenho autorização. Iniciar','main')
  return `<section class="stage voice07">
- <div class="flex apart"><span class="caption">Transcrição ao vivo</span>${badge(label)}</div>
+ <div class="flex apart"><span class="caption">${icon("room")} Transcrição ao vivo</span>${badge(label)}</div>
  <div class="sourceRow"><b>Fonte do áudio</b><div class="audioChoices" role="group" aria-label="Fonte do áudio">${source(true,'Meu microfone')}${source(false,'Google Meet')}</div></div>
  <div class="sourceRow"><b>O que foi dito?</b><div class="lastWords" role="status">${last?`<span class="byline">${esc(last.who)} · ${stampOf(last)}</span>${esc(last.text)}`:'<span class="waitingVoice">As falas aparecerão aqui automaticamente.</span>'}</div></div>
  ${!only?'<span class="sm">O áudio da aba reúne as vozes remotas. Silenciar o Meet não silencia o microfone do Pauta.</span>':''}
@@ -269,8 +276,8 @@ function library(){
 }
  function editor(){
  const count=S.draft.length,checked=S.draft.filter(d=>d.done).length;
- return `<section class="compose">${wave()}<div class="kicker">${icon("check")} Nova reunião</div><h1 id="goalHeading" data-heading>O que você quer discutir?</h1><div class="entry"><textarea data-in="goal" aria-labelledby="goalHeading" maxlength="1500" rows="3" placeholder="Ex. Definir a verba do lançamento, justificar o valor e decidir como distribuir o investimento.">${esc(S.goal)}</textarea></label>
- <div class="flex apart"><span class="sm guidance" data-suggest aria-live="polite">${S.generating?'Preparando sugestões…':S.edited?'Edições preservadas.':count?esc(S.origin||'Checklist pronto'):'O checklist é gerado após uma pausa.'}</span><div class="actions">${!count&&!S.goal?btn('sample','Usar exemplo','ghost'):''}${btn('split',S.generating?'Gerando…':count?'Gerar novamente':'Gerar checklist','bright',S.generating?'disabled':'')}</div></div>
+ return `<section class="compose"><div class="composeHead"><h1 id="goalHeading" data-heading>O que você quer <em>discutir?</em></h1>${wave()}</div><div class="entry"><textarea data-in="goal" aria-labelledby="goalHeading" maxlength="1500" rows="3" placeholder="Ex. Quanto podemos investir no lançamento e como vamos dividir a verba?">${esc(S.goal)}</textarea>
+ <div class="flex apart"><span class="sm guidance" data-suggest aria-live="polite">${S.generating?'Preparando sugestões…':S.edited?'Edições preservadas.':count?esc(S.origin||'Checklist pronto'):'O checklist aparece quando você para de digitar.'}</span><div class="actions">${!count&&!S.goal?btn('sample','Usar exemplo','ghost'):''}${btn('split',S.generating?'Gerando…':count?'Gerar novamente':'Gerar checklist'+icon('arrow'),'bright',S.generating?'disabled':'')}</div></div>
  ${S.replace?`<div class="flex">Substituir os itens editados? ${btn('replace','Substituir')}${btn('keepdraft','Manter meus itens')}</div>`:''}</div></section>
  ${count?`<section class="box"><div class="bar"><div class="flex apart"><h3 class="section">Checklist</h3>${badge(checked+' de '+count+' discutidos','subtle')}</div></div>
  ${S.draft.map((d,i)=>`<div class="line task ${d.done?'ticked':''}"><input class="check" type="checkbox" aria-label="Assunto ${i+1} já discutido" data-flag="${i}" ${d.done?'checked':''}><textarea data-idx="${i}" aria-label="Assunto ${i+1}" maxlength="150" rows="${d.label.length>43?2:1}" placeholder="Escreva um assunto">${esc(d.label)}</textarea><div class="flex">${btn('drop:'+i,'×','ghost del',`aria-label="Remover assunto ${i+1}"`)}</div>${count<12?`<div class="divide">${btn("divide:"+i,"Dividir item","ghost compact",`aria-label="Dividir assunto ${i+1}"`)}</div>`:""}</div>`).join('')}
@@ -323,7 +330,7 @@ function overview(){
  ${!report&&!m.end&&E.counts(m).review?`<div class="hint flex apart"><span>Falas para revisar · ${E.counts(m).review}</span>${btn('reviews','Revisar agora','compact')}</div>`:''}
  ${S.view==='ata'?minutesTab():S.view==='log'?`${logPanel()}<div class="box"><div class="bar section">Histórico da pauta</div>${m.changes.slice().reverse().map(c=>`<div class="line sm">${time(c.at)} · ${esc(m.items[c.i]?.label)} · ${esc(({decision:'Decisão detectada',cancel:'Cancelamento registrado',keep:'Sugestão arquivada',use:'Fala confirmada',talk:'Discussão validada',unset:'Decisão em aberto',discussion:'Discutido',dispute:'Marcação contestada',reopen:'Decisão desfeita',done:'Discussão confirmada',pending:'Pendente',resume:'Automação reativada',associate:'Fala vinculada',confirm:'Decisão manual'})[c.action])}${c.old?' · Anterior: '+esc(c.old):''}</div>`).join('')}</div>`:report?panel():discussion()}
  ${m.end?'':S.finish?`<div class="actions"><div class="hint">${pendingReview()}. Confira os registros antes de fechar. ${btn("report","Revisar","compact")}</div>Fechar a ata e encerrar a edição? ${btn('end','Sim, encerrar','bright')}${btn('back','Cancelar')}</div>`:`<div class="actions endrow">${S.mic||S.starting||S.draining?'<span class="sm">Pare a captura e aguarde as transcrições antes de encerrar.</span>':''}${btn('finish','Encerrar reunião','danger',S.mic||S.starting||S.draining?'disabled':'')}</div>`}`}
- <div class="foot"><span>${local?'Local · 0.8.2':'Demonstração · Use dados fictícios · 0.8.2'}</span><span data-storage>${esc(S.storage)}</span></div></div></div></div>`
+ <div class="foot"><span>${local?'Local · 0.8.4':'Demonstração · Use dados fictícios · 0.8.4'}</span><span data-storage>${esc(S.storage)}</span></div></div></div></div>`
 }
 function mount(root,bridge,E,renderParts){
  const local=!!bridge&&!root.hasAttribute?.('data-standalone'),app=root.querySelector('[data-app]'),notice=root.querySelector('[data-notice]');

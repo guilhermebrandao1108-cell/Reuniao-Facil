@@ -1,5 +1,7 @@
 import {NextRequest,NextResponse} from 'next/server'
 import {Pool} from 'pg'
+import {createGemini,GeminiError} from '../../gemini.mjs'
+const gemini=createGemini({key:process.env.GEMINI_API_KEY,model:process.env.GEMINI_MODEL})
 import {scrypt,randomBytes,timingSafeEqual,createHash} from 'node:crypto'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -30,9 +32,10 @@ async function handler(req:NextRequest){
    if(method!=='GET'&&req.headers.get('x-pauta-session')!==digest('view:'+token))return error('A conta ativa mudou. Recarregue a página.',409)
   }
   if(path==='/api/data'&&method==='GET'){
-   const r=await db.query('SELECT version,meetings,email FROM vault JOIN users ON users.id=vault.owner WHERE owner=$1',[uid]);return r.rowCount?out({...r.rows[0],guard:digest('view:'+token)}):error('Conta indisponível.',401)
+   const r=await db.query('SELECT version,meetings,email FROM vault JOIN users ON users.id=vault.owner WHERE owner=$1',[uid]);return r.rowCount?out({...r.rows[0],gemini:gemini.enabled,guard:digest('view:'+token)}):error('Conta indisponível.',401)
   }
   if(path==='/api/status'&&method==='GET'){
+    if(gemini.enabled)return out({model:'Gemini configurado · conexão não testada'})
     const name=process.env.OLLAMA_MODEL
     let model='Desativado · usando regras'
     if(name&&/^[a-zA-Z0-9_.:-]+$/.test(name)&&!name.includes('cloud')){
@@ -123,6 +126,10 @@ async function handler(req:NextRequest){
     if(!meetings.every((m:any)=>m&&/^[a-z0-9-]{1,70}$/i.test(m.id)&&typeof m.title==='string'&&Array.isArray(m.items)&&m.items.length<=12&&Array.isArray(m.entries)&&m.entries.every((e:{id:string})=>e&&/^[a-z0-9-]{1,70}$/i.test(e.id))&&Array.isArray(m.changes)&&(!m.actions||Array.isArray(m.actions)&&m.actions.every((a:{task:string})=>a&&typeof a.task==='string'&&a.task.length<=180))))return error('Estrutura inválida.')
     const r=await db.query('UPDATE vault SET meetings=$1::jsonb, version=version+1 WHERE owner=$2 AND version=$3 RETURNING version',[JSON.stringify(meetings),uid,version])
     return r.rowCount?out(r.rows[0]):error('Outra aba salvou uma versão mais nova.',409)
+  }
+  if(method==='POST'&&data.provider==='gemini'&&['/api/agenda','/api/batch'].includes(path)){
+    try{return out(path==='/api/agenda'?await gemini.agenda(data.text):await gemini.batch(data.labels,data.entries,data.context))}
+    catch(err){if(err instanceof GeminiError)return error(err.message,err.status);throw err}
   }
   if(method==='POST'&&['/api/agenda','/api/analyze'].includes(path)){
     const model=process.env.OLLAMA_MODEL

@@ -1,4 +1,4 @@
-# Pauta 0.8.2 — piloto local
+# Pauta 0.8.4 — piloto local
 Esta versão é para um usuário por sessão no computador. Use dados fictícios. Não exponha os servidores à internet ou à rede local. O login é local, sem verificação de e-mail ou recuperação de senha.
 ## Teste de voz
 Na sala, escolha Meu microfone ou Google Meet, autorize e aguarde a transcrição. O Whisper local precisa estar ativo. Use Parar captura antes de encerrar. A ata lista os trechos vinculados por assunto e horário. A versão com login não usa o serviço de voz do navegador.

@@ -1,0 +1,79 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reunião Fácil</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1460px;padding:0 5vw 72px;color:#151515;background:white;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,footer,.linha{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding:20px 0;margin-bottom:22px}
+header strong{font-size:22px;letter-spacing:-1px}
+header svg{vertical-align:middle;margin-right:10px}
+button,.botao{cursor:pointer;background:#151515;color:white;font:600 15px system-ui;border-radius:8px;padding:12px 19px;border:1px solid #151515;text-decoration:none}
+button.alt{background:white;color:black;border-color:#bbb}
+button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){outline:2px solid #999;outline-offset:2px}
+h1{font-size:clamp(34px,4.4vw,60px);line-height:1.08;letter-spacing:-.052em;margin:18px 0 25px}
+h2{font-size:24px;letter-spacing:-.04em}p,small{color:#505050}small{font-size:14px}
+textarea,input,select{font:inherit;accent-color:black;max-width:100%}
+textarea,input[type=text]{width:100%;padding:16px;border:1px solid #aaa;border-radius:9px;resize:vertical;min-width:0}
+#objetivo{font-size:19px}select{padding:7px;border:1px solid #bbb;border-radius:6px;background:white;color:black}
+#inicio,#entrada{max-width:790px;margin:7vh auto}
+#convite{display:block;margin:16px 0}
+#historico{margin-top:42px}article,.item{padding:16px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}
+article b{flex:1;min-width:140px}
+.item b{display:block;margin-bottom:9px}.item small{display:block;margin-top:6px}
+.topico{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.topico input{width:19px;height:19px;margin:2px 0 0;flex:none}
+#editor .linha{flex-wrap:nowrap;margin:10px 0}#editor input{padding:11px}
+#banda{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #aaa;padding:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.grid>div{min-width:0}#falas{max-height:48vh;overflow:auto;overflow-wrap:anywhere}#falas p{margin:4px 0 16px;color:#111}
+#titulo{font-size:24px;font-weight:600;margin:18px 0}
+#msg:not(:empty){padding:12px;background:#eee;border-left:3px solid}
+#salvo{font-size:14px}meter{filter:grayscale(1)}details{padding:16px 0}summary{cursor:pointer}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid #ccc;color:#555}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}#banda{position:static}button{padding:10px 13px}}
+
+#busca,#dono{flex:1;min-width:155px}
+#prazo{padding:13px;border:1px solid #aaa;border-radius:9px;background:white;color:black}
+#resumo details{border-top:1px solid #ccc}
+#resumo summary{font-weight:600}
+#pendentes article label{flex:1;min-width:150px}
+#pendentes small,article b small{display:block;font-weight:400}
+#pendentes input:checked+span{text-decoration:line-through;color:#666}
+#acoes{border-top:2px solid;margin:16px 0 25px}
+#acoes .linha{margin-top:12px}
+#resumo article>*{max-width:100%}
+#resumo article textarea{margin:10px 0}
+#edFalas input{width:210px;padding:8px}
+#resumo select{min-width:0;max-width:100%}
+#edItens article b{flex-basis:100%}
+#edItens select:nth-child(3){flex:1;min-width:145px}
+#ata{margin-top:22px}
+#salvo:not(:empty){display:block}
+#contagem{font-variant-numeric:tabular-nums}
+</style>
+<header><strong><svg width="32" height="30" viewBox="0 0 32 30" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 13v4M9 7v16M16 2v26M23 9v12M30 13v4"/></svg>Reunião Fácil</strong><div class="linha"><small id="perfil"></small><button class="alt" hidden id="sair">Sair</button></div></header>
+<div id="msg" role="status"></div>
+<main id="entrada"><h1>Suas reuniões em um só lugar.</h1><!--LOGIN--></main>
+<main id="inicio" hidden>
+<small>NOVA REUNIÃO</small><h1><label for="objetivo">O que vamos discutir?</label></h1>
+<textarea id="objetivo" maxlength="4000" rows="4" placeholder="Quero definir a verba, escolher a data de lançamento e decidir quem será o fornecedor."></textarea>
+<label id="convite"><input type="checkbox" id="aceito"> Confirmo o nível gratuito e autorizo enviar o objetivo e as falas fictícias em texto ao Gemini. Usarei apenas exemplos sem informações privadas.</label>
+<div class="linha"><button id="gerar" disabled>Gerar pauta</button></div>
+<section id="edicao" hidden><h2>Revise os tópicos</h2><div id="editor"></div><div class="linha"><button class="alt" id="add">+ Tópico</button><button id="iniciar">Abrir sala</button></div></section>
+<section id="historico"><h2>Minhas reuniões</h2><div class="linha"><input id="busca" type="text" aria-label="Pesquisar reuniões" placeholder="Buscar título, tópico, tarefa ou responsável"><select id="filtro" aria-label="Exibir reuniões"><option value="">Todas</option><option value="aberta">Em andamento</option><option value="fim">Encerradas</option><option value="tarefas">Com tarefas abertas</option><option value="atraso">Com atrasos</option></select></div><p id="contagem"></p><div id="lista"></div></section>
+</main>
+<main id="sala" hidden>
+<div class="linha" id="banda"><div class="linha"><b id="tempo">00:00</b><select id="fonte" aria-label="Fonte"><option value="mic">Meu microfone</option><option value="meet">Google Meet + microfone</option></select><button id="ouvir">Iniciar microfone</button><meter id="nivel" min="0" max="1" value="0" aria-label="Volume"></meter></div><button class="alt" id="encerrar">Encerrar e ver ata</button></div>
+<p id="som" role="status">A captura começa após a permissão. O Whisper baixa o modelo na primeira vez. Aguarde “Ouvindo” para falar.</p>
+<div class="linha"><label>Análise <select id="ritmo"><option value="5">5 segundos</option><option value="10">10 segundos</option><option value="15">15 segundos</option></select></label><button class="alt" id="analisar">Analisar agora</button><small id="ia"></small></div>
+<p id="andamento" role="status"></p>
+<div class="grid"><div><h2 id="cobertura" aria-live="polite">Pauta</h2><div id="itens"></div></div>
+<div><h2>Transcrição</h2><div id="falas"></div><details id="manual"><summary>Simular ou acrescentar uma fala</summary><textarea id="texto" maxlength="1500" rows="3" placeholder="Ainda não aprovamos a verba de 45 mil."></textarea><button id="registrar">Registrar fala</button></details></div></div>
+</main>
+<main id="resumo" hidden><div class="linha"><button class="alt" id="voltar">Minhas reuniões</button><button id="proxima">Criar pauta com pendências</button></div><label for="titulo">Título da reunião</label><input id="titulo" type="text" maxlength="160">
+<details id="revisarItens"><summary>Revisar decisões e vincular falas</summary><div id="edItens"></div></details>
+<details id="revisarFalas"><summary>Corrigir transcrição e classificar trechos</summary><p>Confira os nomes dos participantes e as categorias sugeridas pela IA. Ao alterar o texto de uma evidência, revise a decisão correspondente.</p><div id="edFalas"></div></details>
+<section id="acoes"><h2>Próximos passos</h2>
+<input type="text" id="tarefa" maxlength="4000" aria-label="Tarefa" placeholder="O que precisa ser feito?">
+<div class="linha"><input type="text" id="dono" maxlength="160" aria-label="Responsável" placeholder="Responsável (opcional)"><label>Prazo <input type="date" id="prazo" max="9999-12-31"></label><button id="criarTarefa">Adicionar tarefa</button></div>
+<div id="pendentes"></div></section><div id="ata"></div></main>
+<footer><small id="salvo"></small><small>Reunião Fácil · 0.9.2 · Piloto</small></footer>
+<!--SCRIPTS--></html>
